@@ -1,5 +1,5 @@
-import type { Metadata } from "next";
-import { Geist, JetBrains_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Geist, Instrument_Serif, JetBrains_Mono } from "next/font/google";
 import { MotionConfig } from "framer-motion";
 import { developerProfile, siteConfig } from "@/data/portfolio";
 import "./globals.css";
@@ -10,31 +10,48 @@ const geistSans = Geist({
   display: "swap",
 });
 
+const instrumentSerif = Instrument_Serif({
+  variable: "--font-instrument-serif",
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+  display: "swap",
+});
+
 const jetbrainsMono = JetBrains_Mono({
   variable: "--font-jetbrains-mono",
   subsets: ["latin"],
   display: "swap",
 });
 
+const siteTitle = "Faraz Khokhar — AI Engineer | Agentic AI & Computer Vision";
+const siteDescription =
+  "AI Engineer specializing in agentic AI systems, LLM applications, machine learning, computer vision and intelligent software engineering.";
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default:
-      "Faraz Khokhar | AI Engineer — Agentic AI, Machine Learning & Computer Vision",
+    default: siteTitle,
     template: "%s | Faraz Khokhar",
   },
-  description:
-    "AI Engineer building agentic AI systems, LLM applications, computer vision pipelines, and intelligent software products.",
+  description: siteDescription,
+  applicationName: "Faraz Khokhar — Portfolio",
+  authors: [{ name: developerProfile.shortName, url: siteConfig.url }],
+  creator: developerProfile.shortName,
+  publisher: developerProfile.shortName,
+  category: "technology",
   alternates: {
     canonical: "/",
   },
   keywords: [
     "Faraz Khokhar",
+    "Muhammad Faraz",
     "Muhammad Faraz Liaqat Ali",
     "AI Engineer",
     "Agentic AI",
-    "Machine Learning",
-    "Computer Vision",
+    "LLM Engineer",
+    "Machine Learning Engineer",
+    "Computer Vision Engineer",
     "LangGraph",
     "LangChain",
     "RAG",
@@ -44,14 +61,11 @@ export const metadata: Metadata = {
     "CLIP",
     "SAM",
     "FastAPI",
+    "Python",
   ],
-  authors: [{ name: developerProfile.shortName, url: siteConfig.url }],
-  creator: developerProfile.shortName,
   openGraph: {
-    title:
-      "Faraz Khokhar | AI Engineer — Agentic AI, Machine Learning & Computer Vision",
-    description:
-      "AI Engineer building agentic AI systems, LLM applications, computer vision pipelines, and intelligent software products.",
+    title: siteTitle,
+    description: siteDescription,
     url: siteConfig.url,
     siteName: "Faraz Khokhar — AI Engineer",
     type: "website",
@@ -59,15 +73,27 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title:
-      "Faraz Khokhar | AI Engineer — Agentic AI, Machine Learning & Computer Vision",
-    description:
-      "AI Engineer building agentic AI systems, LLM applications, computer vision pipelines, and intelligent software products.",
+    title: siteTitle,
+    description: siteDescription,
+    creator: "@kkfaraz",
   },
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
   },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#07070a",
+  colorScheme: "dark",
+  width: "device-width",
+  initialScale: 1,
 };
 
 export default function RootLayout({
@@ -75,46 +101,90 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const personSchema = {
+  const personId = `${siteConfig.url}/#person`;
+  const websiteId = `${siteConfig.url}/#website`;
+  const profilePageId = `${siteConfig.url}/#profilepage`;
+
+  const structuredData = {
     "@context": "https://schema.org",
-    "@type": "Person",
-    name: developerProfile.shortName,
-    alternateName: developerProfile.fullName,
-    jobTitle: "AI Engineer",
-    description: developerProfile.summary,
-    url: siteConfig.url,
-    email: `mailto:${developerProfile.contactEmail}`,
-    sameAs: [developerProfile.github, developerProfile.linkedin],
-    alumniOf: {
-      "@type": "CollegeOrUniversity",
-      name: "GIFT University",
-    },
-    worksFor: {
-      "@type": "Organization",
-      name: "Blockrithms",
-    },
-    knowsAbout: [
-      "Agentic AI",
-      "Large Language Models",
-      "Retrieval-Augmented Generation",
-      "Computer Vision",
-      "Open-Vocabulary Object Detection",
-      "Machine Learning",
-      "Python",
-      "FastAPI",
+    "@graph": [
+      {
+        "@type": "ProfilePage",
+        "@id": profilePageId,
+        url: siteConfig.url,
+        name: siteTitle,
+        description: siteDescription,
+        isPartOf: { "@id": websiteId },
+        about: { "@id": personId },
+        mainEntity: { "@id": personId },
+        inLanguage: "en",
+      },
+      {
+        "@type": "Person",
+        "@id": personId,
+        name: developerProfile.shortName,
+        alternateName: [developerProfile.displayName, developerProfile.fullName],
+        jobTitle: "AI Engineer",
+        description: siteDescription,
+        url: siteConfig.url,
+        image: `${siteConfig.url}${developerProfile.profileImage}`,
+        email: `mailto:${developerProfile.contactEmail}`,
+        sameAs: [developerProfile.github, developerProfile.linkedin],
+        alumniOf: {
+          "@type": "CollegeOrUniversity",
+          name: "GIFT University",
+        },
+        worksFor: {
+          "@type": "Organization",
+          name: "Blockrithms",
+        },
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: "Lahore",
+          addressCountry: "PK",
+        },
+        knowsAbout: [
+          "Agentic AI",
+          "LangGraph",
+          "Large Language Models",
+          "Retrieval-Augmented Generation",
+          "Model Context Protocol",
+          "Computer Vision",
+          "Open-Vocabulary Object Detection",
+          "Machine Learning",
+          "PyTorch",
+          "Python",
+          "FastAPI",
+        ],
+      },
+      {
+        "@type": "WebSite",
+        "@id": websiteId,
+        url: siteConfig.url,
+        name: "Faraz Khokhar — AI Engineer",
+        description: siteDescription,
+        inLanguage: "en",
+        publisher: { "@id": personId },
+      },
     ],
   };
 
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${jetbrainsMono.variable} dark scroll-smooth antialiased`}
+      className={`${geistSans.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable} scroll-smooth antialiased`}
     >
-      <body className="min-h-screen bg-[#09090B] text-zinc-50 font-sans selection:bg-blue-500/25 selection:text-blue-200">
+      <body className="min-h-screen bg-ink font-sans text-paper selection:bg-accent/30 selection:text-white">
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-paper focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-ink"
+        >
+          Skip to content
+        </a>
         <MotionConfig reducedMotion="user">{children}</MotionConfig>
       </body>
     </html>

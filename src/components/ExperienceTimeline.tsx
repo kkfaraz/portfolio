@@ -1,96 +1,105 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Briefcase } from "lucide-react";
 import { experienceEntries } from "@/data/portfolio";
+import { HeadingAccent, SectionHeading } from "./SectionHeading";
+import { EASE_OUT } from "./motion/Reveal";
 
 export function ExperienceTimeline() {
   return (
     <section
       id="experience"
-      className="border-t border-zinc-800/80 mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:px-8"
+      aria-labelledby="experience-heading"
+      className="relative scroll-mt-20 border-t border-line py-24 sm:py-32"
     >
-      <div className="mb-10 border-b border-zinc-800 pb-8">
-        <span className="font-mono text-xs uppercase tracking-widest text-blue-400">
-          03 // Professional Experience
-        </span>
-        <h2 className="mt-2 text-3xl font-semibold tracking-tight text-zinc-50 sm:text-4xl">
-          Engineering Timeline
-        </h2>
-        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-zinc-400 sm:text-base">
-          Chronological engineering and research history verified against CV
-          records and active repositories.
-        </p>
-      </div>
+      <div className="mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-12">
+        <div id="experience-heading">
+          <SectionHeading
+            index="05"
+            label="Experience & Research"
+            title={
+              <>
+                Work that shipped,
+                <br />
+                <HeadingAccent>research that holds up.</HeadingAccent>
+              </>
+            }
+            description="A chronological record of engineering roles and applied research — verified against CV records, repositories and academic documentation."
+          />
+        </div>
 
-      <div className="relative space-y-6 before:absolute before:top-3 before:bottom-3 before:left-3.5 before:w-px before:bg-zinc-800 sm:before:left-5">
-        {experienceEntries.map((item, idx) => (
-          <motion.div
-            key={item.id}
-            initial={{ opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-40px" }}
-            transition={{ duration: 0.3, delay: idx * 0.05 }}
-            className="relative pl-10 sm:pl-14"
-          >
-            <span
-              aria-hidden="true"
-              className={`absolute top-6 left-[9px] h-2.5 w-2.5 rounded-full border-2 border-[#09090B] sm:left-[15px] ${
-                idx === 0 ? "bg-blue-500" : "bg-zinc-500"
-              }`}
-            />
-
-            <article className="rounded-xl border border-zinc-800 bg-[#111114] p-6">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex flex-wrap items-center gap-2.5">
-                  <span className="inline-flex items-center gap-1.5 rounded border border-zinc-700 bg-zinc-900 px-2.5 py-0.5 font-mono text-xs text-blue-400">
-                    <Briefcase className="h-3 w-3" />
-                    {item.employmentType}
+        <div className="mt-12 lg:mt-16">
+          {experienceEntries.map((item, index) => (
+            <motion.article
+              key={item.id}
+              initial={{ opacity: 0, y: 28 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-12% 0px" }}
+              transition={{ duration: 0.8, ease: EASE_OUT }}
+              className="group grid gap-5 border-t border-line py-10 last:border-b sm:gap-8 lg:grid-cols-12 lg:py-14"
+            >
+              {/* Period rail */}
+              <div className="lg:col-span-3">
+                <div className="lg:sticky lg:top-24">
+                  <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-accent">
+                    {String(index + 1).padStart(2, "0")} /{" "}
+                    {String(experienceEntries.length).padStart(2, "0")}
                   </span>
-                  <span className="font-mono text-xs text-zinc-300">
+                  <p className="mt-2.5 font-mono text-sm text-paper">
                     {item.period}
-                  </span>
+                  </p>
+                  <p className="mt-1.5 font-mono text-[10px] uppercase leading-relaxed tracking-[0.14em] text-faint">
+                    {item.employmentType}
+                    <br />
+                    {item.location}
+                  </p>
                 </div>
-                <span className="font-mono text-xs text-zinc-500">
-                  {item.location}
-                </span>
               </div>
 
-              <h3 className="mt-3 text-xl font-semibold text-zinc-50">
-                {item.role}
-              </h3>
-              <p className="mt-0.5 text-sm font-medium text-blue-400">
-                {item.organization}
-              </p>
-              <p className="mt-3 text-sm leading-relaxed text-zinc-400">
-                {item.summary}
-              </p>
+              {/* Role details */}
+              <div className="lg:col-span-9">
+                <h3 className="text-[clamp(1.7rem,3vw,2.5rem)] font-semibold leading-[1.02] tracking-[-0.035em] text-paper">
+                  {item.role}
+                </h3>
+                <p className="mt-1.5 font-serif text-2xl italic leading-none text-accent">
+                  {item.organization}
+                </p>
+                <p className="mt-5 max-w-3xl text-[15px] leading-relaxed text-muted">
+                  {item.summary}
+                </p>
 
-              <ul className="mt-4 space-y-2 border-t border-zinc-800/80 pt-4">
-                {item.contributions.map((bullet) => (
-                  <li
-                    key={bullet}
-                    className="flex items-start gap-2.5 text-sm leading-relaxed text-zinc-300"
-                  >
-                    <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-blue-400" />
-                    <span>{bullet}</span>
-                  </li>
-                ))}
-              </ul>
+                <ul className="mt-6 max-w-3xl space-y-3">
+                  {item.contributions.map((contribution) => (
+                    <li
+                      key={contribution}
+                      className="flex items-start gap-3.5 text-[15px] leading-relaxed text-paper/85"
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="mt-[0.65em] h-1 w-1 shrink-0 rounded-full bg-accent"
+                      />
+                      <span>{contribution}</span>
+                    </li>
+                  ))}
+                </ul>
 
-              <div className="mt-4 flex flex-wrap gap-1.5">
-                {item.stack.map((tech) => (
-                  <span
-                    key={tech}
-                    className="rounded border border-zinc-800 bg-zinc-950 px-2.5 py-0.5 font-mono text-[11px] text-zinc-300"
-                  >
-                    {tech}
-                  </span>
-                ))}
+                <ul
+                  aria-label={`${item.organization} technology stack`}
+                  className="mt-6 flex flex-wrap gap-1.5"
+                >
+                  {item.stack.map((tech) => (
+                    <li
+                      key={tech}
+                      className="rounded-full border border-line bg-white/[0.02] px-2.5 py-1 font-mono text-[10px] text-muted transition-colors group-hover:border-line-strong"
+                    >
+                      {tech}
+                    </li>
+                  ))}
+                </ul>
               </div>
-            </article>
-          </motion.div>
-        ))}
+            </motion.article>
+          ))}
+        </div>
       </div>
     </section>
   );

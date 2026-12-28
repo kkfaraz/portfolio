@@ -3,16 +3,17 @@
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
 import {
-  Copy,
+  ArrowUp,
+  ArrowUpRight,
   Check,
-  Send,
+  Copy,
   FileText,
   Mail,
-  ArrowUp,
-  ExternalLink,
+  Send,
 } from "lucide-react";
 import { GitHubIcon, LinkedInIcon } from "./SocialIcons";
 import { developerProfile } from "@/data/portfolio";
+import { Reveal, SplitWords } from "./motion/Reveal";
 
 export function ContactFooter() {
   const [copied, setCopied] = useState(false);
@@ -35,24 +36,24 @@ export function ContactFooter() {
     }
   }
 
-  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault();
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
     setStatus("submitting");
     setFeedback("");
 
     try {
-      const res = await fetch("/api/contact", {
+      const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ name, email, message }),
       });
-      const data = (await res.json()) as {
+      const data = (await response.json()) as {
         ok?: boolean;
         delivered?: boolean;
         message?: string;
       };
 
-      if (!res.ok || !data.ok) {
+      if (!response.ok || !data.ok) {
         setStatus("error");
         setFeedback(
           data.message ?? "Unable to submit form. Please check your inputs."
@@ -82,260 +83,356 @@ export function ContactFooter() {
         setStatus("validated");
         setFeedback(
           data.message ??
-            "Inquiry validated. Click below to open your email client or copy my address directly."
+            "Inquiry validated. Open the prefilled email draft below or write to me directly."
         );
       }
     } catch {
       setStatus("error");
-      setFeedback("Network error while validating form. Please email directly.");
+      setFeedback("Network error while validating the form. Please email directly.");
     }
   }
 
   return (
     <footer
       id="contact"
-      className="border-t border-zinc-800 bg-[#0D0D10] pt-20 pb-12"
+      aria-labelledby="contact-heading"
+      className="relative scroll-mt-20 overflow-hidden border-t border-line bg-ink"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="mb-10 flex flex-col justify-between gap-4 border-b border-zinc-800 pb-8 sm:flex-row sm:items-end">
-          <div>
-            <span className="font-mono text-xs uppercase tracking-widest text-blue-400">
-              06 // Contact
-            </span>
-            <h2 className="mt-2 text-3xl font-semibold tracking-tight text-zinc-50 sm:text-4xl">
-              Get in Touch
-            </h2>
-            <p className="mt-3 max-w-xl text-sm leading-relaxed text-zinc-400 sm:text-base">
-              Open to AI Engineering roles, agentic system builds, and applied
-              computer vision collaborations.
+      {/* Backdrop */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_50%_0%,rgba(109,139,255,0.14),transparent_65%)]" />
+        <div className="absolute inset-0 bg-editorial-grid opacity-30 [mask-image:linear-gradient(to_bottom,black,transparent_70%)]" />
+      </div>
+
+      <div className="relative mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-12">
+        {/* Closing statement */}
+        <div className="border-b border-line py-24 sm:py-32">
+          <Reveal>
+            <p className="inline-flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.24em] text-accent">
+              <span className="h-px w-8 bg-accent/60" aria-hidden="true" />
+              06 — Contact
             </p>
-          </div>
-          <a
-            href="#top"
-            className="inline-flex w-fit items-center gap-1.5 rounded-lg border border-zinc-800 bg-zinc-900 px-3 py-1.5 font-mono text-xs text-zinc-300 transition-colors hover:border-zinc-700 hover:text-white"
+          </Reveal>
+
+          <h2
+            id="contact-heading"
+            className="mt-7 text-[clamp(2.6rem,7.2vw,6.75rem)] font-semibold leading-[0.9] tracking-[-0.048em] text-paper"
           >
-            <ArrowUp className="h-3.5 w-3.5" />
-            Back to top
-          </a>
+            <span className="block">
+              <SplitWords text="Let's build" inView />
+            </span>
+            <span className="block pb-[0.09em] pr-[0.04em] font-serif text-[clamp(2.6rem,7.9vw,7.4rem)] font-normal italic leading-[0.92] tracking-[-0.02em]">
+              <SplitWords
+                text="something intelligent."
+                inView
+                delay={0.12}
+                wordClassName="text-gradient"
+              />
+            </span>
+          </h2>
+
+          <div className="mt-9 grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-10">
+            <Reveal delay={0.1} className="lg:col-span-7">
+              <p className="max-w-xl text-[15px] leading-relaxed text-muted">
+                Open to AI Engineering roles, agentic system builds, applied
+                computer vision collaborations, and technical conversations
+                about intelligent software.
+              </p>
+            </Reveal>
+            <Reveal
+              delay={0.16}
+              className="flex flex-wrap items-center gap-3 lg:col-span-5 lg:justify-end"
+            >
+              <a
+                href={`mailto:${developerProfile.contactEmail}`}
+                className="group inline-flex h-12 items-center gap-2 rounded-full bg-paper px-6 text-sm font-medium text-ink transition-colors duration-300 hover:bg-accent"
+              >
+                <Mail className="h-4 w-4" aria-hidden="true" />
+                Email me directly
+                <ArrowUpRight
+                  className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                />
+              </a>
+              <button
+                type="button"
+                onClick={handleCopyEmail}
+                aria-label="Copy email address to clipboard"
+                className="inline-flex h-12 items-center gap-2 rounded-full border border-line-strong bg-white/[0.02] px-5 text-sm font-medium text-paper transition-colors duration-300 hover:border-accent/60 hover:bg-accent/10"
+              >
+                {copied ? (
+                  <Check className="h-4 w-4 text-emerald-400" aria-hidden="true" />
+                ) : (
+                  <Copy className="h-4 w-4 text-accent" aria-hidden="true" />
+                )}
+                {copied ? "Copied" : "Copy email"}
+              </button>
+            </Reveal>
+          </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-          {/* Left: Direct Channels & Resume */}
-          <div className="flex flex-col justify-between rounded-xl border border-zinc-800 bg-[#111114] p-6 lg:col-span-5">
-            <div className="space-y-6">
-              <div>
-                <h3 className="text-base font-semibold text-zinc-100">
-                  Direct Channels
-                </h3>
-                <p className="mt-1 text-xs leading-relaxed text-zinc-400">
-                  {developerProfile.location} · {developerProfile.availabilityText}
-                </p>
-              </div>
+        {/* Channels + form */}
+        <div className="grid gap-12 py-16 lg:grid-cols-12 lg:gap-14 lg:py-20">
+          {/* Direct channels */}
+          <div className="lg:col-span-5">
+            <Reveal>
+              <h3 className="text-2xl font-semibold tracking-[-0.03em] text-paper sm:text-3xl">
+                Direct channels
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted">
+                {developerProfile.location} · {developerProfile.availabilityText}
+              </p>
+            </Reveal>
 
-              {/* Email Copy Box */}
-              <div>
-                <p className="mb-2 font-mono text-[11px] uppercase tracking-wider text-zinc-500">
-                  Email
-                </p>
-                <div className="flex items-center justify-between gap-2 rounded-lg border border-zinc-800 bg-zinc-950 px-3.5 py-2.5">
+            <Reveal delay={0.06} className="mt-8">
+              <div className="border-t border-line">
+                {/* Email */}
+                <div className="flex items-center justify-between gap-3 border-b border-line py-5">
                   <a
                     href={`mailto:${developerProfile.contactEmail}`}
-                    className="flex min-w-0 items-center gap-2 text-sm text-zinc-200 hover:text-white"
+                    className="group flex min-w-0 flex-1 items-center gap-4"
                   >
-                    <Mail className="h-4 w-4 shrink-0 text-blue-400" />
-                    <span className="truncate font-mono text-xs sm:text-sm">
+                    <span className="w-14 shrink-0 font-mono text-[10px] uppercase tracking-[0.18em] text-faint">
+                      Email
+                    </span>
+                    <span className="truncate text-[15px] text-paper transition-colors group-hover:text-accent sm:text-base">
                       {developerProfile.contactEmail}
                     </span>
                   </a>
                   <button
                     type="button"
                     onClick={handleCopyEmail}
-                    className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-zinc-700 bg-zinc-900 px-2.5 py-1 font-mono text-xs text-zinc-200 transition-colors hover:border-zinc-600"
+                    className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-line px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-muted transition-colors hover:border-accent/60 hover:text-paper"
                   >
                     {copied ? (
-                      <>
-                        <Check className="h-3.5 w-3.5 text-emerald-400" />
-                        Copied
-                      </>
+                      <Check className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
                     ) : (
-                      <>
-                        <Copy className="h-3.5 w-3.5" />
-                        Copy
-                      </>
+                      <Copy className="h-3.5 w-3.5" aria-hidden="true" />
                     )}
+                    {copied ? "Copied" : "Copy"}
                   </button>
                 </div>
-              </div>
 
-              {/* Social & Resume Links */}
-              <div className="space-y-2.5">
-                <p className="font-mono text-[11px] uppercase tracking-wider text-zinc-500">
-                  Links &amp; Resume
-                </p>
-                <div className="flex flex-col gap-2">
-                  <a
-                    href={developerProfile.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center justify-between rounded-lg border border-zinc-800 bg-zinc-950 px-3.5 py-2.5 text-xs text-zinc-300 transition-colors hover:border-zinc-700 hover:text-white"
-                  >
-                    <span className="inline-flex items-center gap-2 font-mono">
-                      <GitHubIcon className="h-4 w-4 text-zinc-300" />
+                {/* GitHub */}
+                <a
+                  href={developerProfile.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex items-center justify-between gap-4 border-b border-line py-5"
+                >
+                  <span className="flex items-center gap-4">
+                    <span className="w-14 shrink-0 font-mono text-[10px] uppercase tracking-[0.18em] text-faint">
+                      GitHub
+                    </span>
+                    <span className="inline-flex items-center gap-2.5 text-[15px] text-paper transition-colors group-hover:text-accent sm:text-base">
+                      <GitHubIcon className="h-4 w-4 text-muted" />
                       github.com/kkfaraz
                     </span>
-                    <ExternalLink className="h-3.5 w-3.5 text-zinc-500" />
-                  </a>
-                  <a
-                    href={developerProfile.linkedin}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center justify-between rounded-lg border border-zinc-800 bg-zinc-950 px-3.5 py-2.5 text-xs text-zinc-300 transition-colors hover:border-zinc-700 hover:text-white"
-                  >
-                    <span className="inline-flex items-center gap-2 font-mono">
-                      <LinkedInIcon className="h-4 w-4 text-blue-400" />
+                  </span>
+                  <ArrowUpRight
+                    className="h-4 w-4 shrink-0 text-faint transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-paper"
+                    aria-hidden="true"
+                  />
+                </a>
+
+                {/* LinkedIn */}
+                <a
+                  href={developerProfile.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex items-center justify-between gap-4 border-b border-line py-5"
+                >
+                  <span className="flex items-center gap-4">
+                    <span className="w-14 shrink-0 font-mono text-[10px] uppercase tracking-[0.18em] text-faint">
+                      LinkedIn
+                    </span>
+                    <span className="inline-flex items-center gap-2.5 text-[15px] text-paper transition-colors group-hover:text-accent sm:text-base">
+                      <LinkedInIcon className="h-4 w-4 text-muted" />
                       linkedin.com/in/kkfaraz
                     </span>
-                    <ExternalLink className="h-3.5 w-3.5 text-zinc-500" />
-                  </a>
-                  <Link
-                    href={developerProfile.resumePath}
-                    className="flex items-center justify-between rounded-lg border border-zinc-800 bg-zinc-950 px-3.5 py-2.5 text-xs text-zinc-300 transition-colors hover:border-blue-500/50 hover:text-white"
-                  >
-                    <span className="inline-flex items-center gap-2 font-mono">
-                      <FileText className="h-4 w-4 text-blue-400" />
-                      View / Print Resume (PDF)
+                  </span>
+                  <ArrowUpRight
+                    className="h-4 w-4 shrink-0 text-faint transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-paper"
+                    aria-hidden="true"
+                  />
+                </a>
+
+                {/* Resume */}
+                <Link
+                  href={developerProfile.resumePath}
+                  className="group flex items-center justify-between gap-4 border-b border-line py-5"
+                >
+                  <span className="flex items-center gap-4">
+                    <span className="w-14 shrink-0 font-mono text-[10px] uppercase tracking-[0.18em] text-faint">
+                      Resume
                     </span>
-                    <ExternalLink className="h-3.5 w-3.5 text-zinc-500" />
-                  </Link>
-                </div>
+                    <span className="inline-flex items-center gap-2.5 text-[15px] text-paper transition-colors group-hover:text-accent sm:text-base">
+                      <FileText className="h-4 w-4 text-muted" aria-hidden="true" />
+                      View &amp; download CV
+                    </span>
+                  </span>
+                  <ArrowUpRight
+                    className="h-4 w-4 shrink-0 text-faint transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-paper"
+                    aria-hidden="true"
+                  />
+                </Link>
               </div>
-            </div>
+            </Reveal>
+
+            <Reveal delay={0.1} className="mt-8">
+              <div className="flex items-start gap-3 rounded-2xl border border-line bg-white/[0.02] p-4">
+                <span className="relative mt-1 flex h-2 w-2 shrink-0">
+                  <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-60 motion-safe:animate-ping" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+                </span>
+                <p className="text-[13px] leading-relaxed text-muted">
+                  <span className="text-paper">Currently open to new roles.</span>{" "}
+                  Based in Pakistan, working remotely worldwide — direct email
+                  is the fastest route.
+                </p>
+              </div>
+            </Reveal>
           </div>
 
-          {/* Right: Accessible Contact Form */}
-          <form
-            onSubmit={handleSubmit}
-            className="rounded-xl border border-zinc-800 bg-[#111114] p-6 lg:col-span-7"
-          >
-            <div className="mb-5 flex items-center justify-between">
-              <h3 className="text-base font-semibold text-zinc-100">
-                Send an Inquiry
-              </h3>
-              <span className="font-mono text-[11px] text-zinc-500">
-                Validated via /api/contact
-              </span>
-            </div>
-
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <div>
-                <label
-                  htmlFor="contact-name"
-                  className="mb-1.5 block font-mono text-xs text-zinc-300"
+          {/* Form */}
+          <Reveal delay={0.08} className="lg:col-span-7">
+            <form
+              onSubmit={handleSubmit}
+              aria-labelledby="contact-form-heading"
+              className="rounded-3xl border border-line bg-surface p-6 sm:p-9"
+            >
+              <div className="mb-7 flex flex-wrap items-center justify-between gap-3">
+                <h3
+                  id="contact-form-heading"
+                  className="text-2xl font-semibold tracking-[-0.03em] text-paper sm:text-3xl"
                 >
-                  Name
-                </label>
-                <input
-                  id="contact-name"
-                  name="name"
-                  type="text"
-                  autoComplete="name"
-                  required
-                  minLength={2}
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  placeholder="Your name"
-                  className="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3.5 py-2.5 text-sm text-zinc-100 placeholder-zinc-500 focus:border-blue-500 focus:outline-none"
-                />
+                  Send a brief
+                </h3>
+                <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-faint">
+                  Role · project · collaboration
+                </span>
               </div>
 
-              <div>
-                <label
-                  htmlFor="contact-email"
-                  className="mb-1.5 block font-mono text-xs text-zinc-300"
-                >
-                  Email
-                </label>
-                <input
-                  id="contact-email"
-                  name="email"
-                  type="email"
-                  autoComplete="email"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="you@company.com"
-                  className="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3.5 py-2.5 text-sm text-zinc-100 placeholder-zinc-500 focus:border-blue-500 focus:outline-none"
-                />
-              </div>
-            </div>
-
-            <div className="mt-4">
-              <label
-                htmlFor="contact-message"
-                className="mb-1.5 block font-mono text-xs text-zinc-300"
-              >
-                Message
-              </label>
-              <textarea
-                id="contact-message"
-                name="message"
-                required
-                minLength={10}
-                rows={4}
-                value={message}
-                onChange={(e) => setMessage(e.target.value)}
-                placeholder="Share details about the role, AI system, or technical collaboration..."
-                className="w-full resize-none rounded-lg border border-zinc-800 bg-zinc-950 px-3.5 py-2.5 text-sm text-zinc-100 placeholder-zinc-500 focus:border-blue-500 focus:outline-none"
-              />
-            </div>
-
-            {feedback && (
-              <div
-                role="status"
-                className={`mt-4 rounded-lg border px-4 py-3 text-xs ${
-                  status === "delivered" || status === "validated"
-                    ? "border-emerald-500/35 bg-emerald-500/10 text-emerald-300"
-                    : "border-rose-500/35 bg-rose-500/10 text-rose-300"
-                }`}
-              >
-                <p>{feedback}</p>
-                {status === "validated" && mailtoHref && (
-                  <a
-                    href={mailtoHref}
-                    className="mt-2 inline-flex items-center gap-1.5 rounded border border-emerald-500/40 bg-emerald-500/15 px-3 py-1 font-mono text-[11px] text-emerald-200 hover:bg-emerald-500/25"
+              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                <div>
+                  <label
+                    htmlFor="contact-name"
+                    className="mb-2 block font-mono text-[10px] uppercase tracking-[0.18em] text-muted"
                   >
-                    <Mail className="h-3.5 w-3.5" />
-                    Open Prefilled Email Draft
-                  </a>
-                )}
-              </div>
-            )}
+                    Name
+                  </label>
+                  <input
+                    id="contact-name"
+                    name="name"
+                    type="text"
+                    autoComplete="name"
+                    required
+                    minLength={2}
+                    value={name}
+                    onChange={(event) => setName(event.target.value)}
+                    placeholder="Your name"
+                    className="w-full rounded-xl border border-line bg-ink px-4 py-3 text-sm text-paper placeholder:text-faint/70 transition-colors focus:border-accent/70"
+                  />
+                </div>
 
-            <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
-              <span className="font-mono text-[11px] text-zinc-500">
-                Direct email: {developerProfile.contactEmail}
-              </span>
-              <button
-                type="submit"
-                disabled={status === "submitting"}
-                className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-blue-500 disabled:cursor-not-allowed disabled:opacity-60"
-              >
-                <Send className="h-4 w-4" />
-                {status === "submitting" ? "Validating..." : "Send Message"}
-              </button>
-            </div>
-          </form>
+                <div>
+                  <label
+                    htmlFor="contact-email"
+                    className="mb-2 block font-mono text-[10px] uppercase tracking-[0.18em] text-muted"
+                  >
+                    Email
+                  </label>
+                  <input
+                    id="contact-email"
+                    name="email"
+                    type="email"
+                    autoComplete="email"
+                    required
+                    value={email}
+                    onChange={(event) => setEmail(event.target.value)}
+                    placeholder="you@company.com"
+                    className="w-full rounded-xl border border-line bg-ink px-4 py-3 text-sm text-paper placeholder:text-faint/70 transition-colors focus:border-accent/70"
+                  />
+                </div>
+              </div>
+
+              <div className="mt-5">
+                <label
+                  htmlFor="contact-message"
+                  className="mb-2 block font-mono text-[10px] uppercase tracking-[0.18em] text-muted"
+                >
+                  Message
+                </label>
+                <textarea
+                  id="contact-message"
+                  name="message"
+                  required
+                  minLength={10}
+                  rows={5}
+                  value={message}
+                  onChange={(event) => setMessage(event.target.value)}
+                  placeholder="Share details about the role, AI system, or technical collaboration..."
+                  className="w-full resize-none rounded-xl border border-line bg-ink px-4 py-3 text-sm leading-relaxed text-paper placeholder:text-faint/70 transition-colors focus:border-accent/70"
+                />
+              </div>
+
+              {feedback ? (
+                <div
+                  role="status"
+                  aria-live="polite"
+                  className={`mt-5 rounded-xl border px-4 py-3.5 text-[13px] leading-relaxed ${
+                    status === "delivered" || status === "validated"
+                      ? "border-emerald-400/30 bg-emerald-400/10 text-emerald-100"
+                      : "border-rose-400/30 bg-rose-400/10 text-rose-100"
+                  }`}
+                >
+                  <p>{feedback}</p>
+                  {status === "validated" && mailtoHref ? (
+                    <a
+                      href={mailtoHref}
+                      className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-emerald-400/40 bg-emerald-400/10 px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-emerald-100 transition-colors hover:bg-emerald-400/20"
+                    >
+                      <Mail className="h-3.5 w-3.5" aria-hidden="true" />
+                      Open prefilled email draft
+                    </a>
+                  ) : null}
+                </div>
+              ) : null}
+
+              <div className="mt-7 flex flex-wrap items-center justify-between gap-4">
+                <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-faint">
+                  Or email {developerProfile.contactEmail}
+                </span>
+                <button
+                  type="submit"
+                  disabled={status === "submitting"}
+                  className="group inline-flex h-12 items-center gap-2 rounded-full bg-paper px-6 text-sm font-medium text-ink transition-colors duration-300 hover:bg-accent disabled:cursor-not-allowed disabled:opacity-60"
+                >
+                  <Send
+                    className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5"
+                    aria-hidden="true"
+                  />
+                  {status === "submitting" ? "Validating..." : "Send message"}
+                </button>
+              </div>
+            </form>
+          </Reveal>
         </div>
 
-        {/* Bottom Copyright Row */}
-        <div className="mt-14 flex flex-col items-center justify-between gap-3 border-t border-zinc-800/80 pt-6 font-mono text-xs text-zinc-500 sm:flex-row">
+        {/* Bottom bar */}
+        <div className="flex flex-col gap-4 border-t border-line py-7 font-mono text-[10px] uppercase tracking-[0.16em] text-faint sm:flex-row sm:items-center sm:justify-between">
           <span>
             &copy; {new Date().getFullYear()} {developerProfile.shortName} (
             {developerProfile.fullName})
           </span>
-          <span>
-            {developerProfile.positioning}
-          </span>
+          <span className="hidden lg:inline">{developerProfile.positioning}</span>
+          <a
+            href="#top"
+            className="inline-flex w-fit items-center gap-1.5 transition-colors hover:text-paper"
+          >
+            Back to top
+            <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
+          </a>
         </div>
       </div>
     </footer>

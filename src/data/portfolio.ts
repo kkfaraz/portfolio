@@ -124,17 +124,34 @@ export interface EngineeringNote {
   keyTakeaways: string[];
 }
 
+/**
+ * Production origin used for canonical URLs, Open Graph, sitemap and JSON-LD.
+ * The default is the verified live deployment. After the Vercel project is
+ * renamed and the new domain is confirmed, set NEXT_PUBLIC_SITE_URL to the new
+ * origin (for example https://kkfaraz.vercel.app) and redeploy.
+ */
+const FALLBACK_SITE_URL = "https://portfolio-psi-lovat-65.vercel.app";
+
 export const siteConfig = {
-  url: "https://portfolio-psi-lovat-65.vercel.app",
+  url: (process.env.NEXT_PUBLIC_SITE_URL?.trim() || FALLBACK_SITE_URL).replace(
+    /\/+$/,
+    ""
+  ),
   legacyPortfolioUrl: "https://kkfaraz.github.io/Portfolio",
 };
 
 export const developerProfile = {
   shortName: "Faraz Khokhar",
+  displayName: "Muhammad Faraz",
   fullName: "Muhammad Faraz Liaqat Ali",
   positioning: "AI Engineer | Agentic AI | Machine Learning & Computer Vision",
   headline:
     "Building intelligent systems, autonomous workflows, and computer vision pipelines.",
+  heroTagline: "Engineering Intelligence.",
+  heroSecondary:
+    "Building autonomous AI systems, intelligent workflows & computer vision solutions.",
+  heroDescription:
+    "I build intelligent software systems that combine agentic AI, LLM applications, machine learning and modern software engineering to solve practical problems.",
   summary:
     "I am an AI Engineer focused on building intelligent software systems, agentic AI workflows, computer vision pipelines, LLM-powered applications, and scalable AI-enabled products. My work combines machine learning, applied research, AI orchestration, backend engineering, and modern software architecture to transform complex problems into practical engineering solutions.",
   availabilityText: "Open to AI Engineering Roles",
@@ -143,14 +160,22 @@ export const developerProfile = {
   github: "https://github.com/kkfaraz",
   linkedin: "https://www.linkedin.com/in/kkfaraz/",
   resumePath: "/resume",
-  profileImage: "/images/profile.png",
+  profileImage: "/images/profile.webp",
   focusPillars: [
     "Agentic AI",
     "LLMs & RAG",
+    "MCP",
     "Computer Vision",
     "AI Systems",
   ],
 };
+
+/** Slugs promoted to the large editorial showcase on the home page. */
+export const featuredProjectSlugs = [
+  "x-intel",
+  "corithm",
+  "open-vocabulary-object-detection",
+];
 
 export const heroBlueprintPillars: HeroBlueprintPillar[] = [
   {

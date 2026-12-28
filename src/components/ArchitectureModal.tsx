@@ -1,11 +1,10 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import {
   X,
-  ArrowRight,
   ArrowUpRight,
   Layers,
   Target,
@@ -13,30 +12,43 @@ import {
   AlertTriangle,
 } from "lucide-react";
 import type { ProjectCaseStudy } from "@/data/portfolio";
+import { ProjectArt, projectAccent } from "./ProjectArt";
+import { EASE_OUT } from "./motion/Reveal";
 
 interface ArchitectureModalProps {
   project: ProjectCaseStudy | null;
   onClose: () => void;
 }
 
-export function ArchitectureModal({
-  project,
-  onClose,
-}: ArchitectureModalProps) {
+export function ArchitectureModal({ project, onClose }: ArchitectureModalProps) {
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+
   useEffect(() => {
     if (!project) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
+    const previousOverflow = document.body.style.overflow;
+    const previousFocus = document.activeElement as HTMLElement | null;
+    document.body.style.overflow = "hidden";
+    closeButtonRef.current?.focus();
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") onClose();
     };
     window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+      previousFocus?.focus?.();
+    };
   }, [project, onClose]);
+
+  const accent = project ? projectAccent(project.slug) : "#6d8bff";
 
   return (
     <AnimatePresence>
-      {project && (
+      {project ? (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
+          className="fixed inset-0 z-[80] flex items-end justify-center p-4 sm:items-center sm:p-6"
           role="dialog"
           aria-modal="true"
           aria-labelledby="modal-project-title"
@@ -45,147 +57,164 @@ export function ArchitectureModal({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
+            transition={{ duration: 0.25 }}
             onClick={onClose}
             className="fixed inset-0 bg-black/80 backdrop-blur-sm"
           />
 
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 12 }}
-            transition={{ duration: 0.2, ease: "easeOut" }}
-            className="relative z-10 max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-xl border border-zinc-700 bg-[#111114] p-6 shadow-2xl sm:p-8"
+            initial={{ opacity: 0, y: 24, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 16, scale: 0.98 }}
+            transition={{ duration: 0.35, ease: EASE_OUT }}
+            className="relative z-10 flex max-h-[90svh] w-full max-w-3xl flex-col overflow-hidden rounded-3xl border border-line-strong bg-ink-soft shadow-2xl"
           >
-            {/* Header */}
-            <div className="flex items-start justify-between gap-4 border-b border-zinc-800 pb-5">
-              <div>
-                <div className="mb-2 flex flex-wrap items-center gap-2">
-                  <span className="rounded border border-zinc-700 bg-zinc-900 px-2 py-0.5 font-mono text-xs text-blue-400">
-                    {project.code}
-                  </span>
-                  <span className="font-mono text-xs text-zinc-400">
-                    {project.implementationStatus}
-                  </span>
-                  <span className="rounded border border-zinc-800 bg-zinc-950 px-2 py-0.5 font-mono text-[11px] text-zinc-400">
-                    {project.repoLabel}
-                  </span>
-                </div>
-                <h3
-                  id="modal-project-title"
-                  className="text-2xl font-semibold tracking-tight text-zinc-50"
-                >
-                  {project.title}
-                </h3>
-                <p className="mt-1 text-sm text-zinc-400">{project.subtitle}</p>
-              </div>
+            {/* Banner */}
+            <div className="relative h-32 shrink-0 overflow-hidden border-b border-line sm:h-40">
+              <ProjectArt slug={project.slug} className="h-full w-full" />
               <button
+                ref={closeButtonRef}
                 type="button"
                 onClick={onClose}
-                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-zinc-800 bg-zinc-900 text-zinc-400 transition-colors hover:border-zinc-700 hover:text-white"
+                className="absolute right-4 top-4 inline-flex h-9 w-9 items-center justify-center rounded-full border border-line-strong bg-ink/70 text-paper backdrop-blur-md transition-colors hover:border-accent/70 hover:text-accent"
                 aria-label="Close architecture preview"
               >
-                <X className="h-4 w-4" />
+                <X className="h-4 w-4" aria-hidden="true" />
               </button>
+              <div className="absolute bottom-4 left-5 right-5 flex flex-wrap items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em]">
+                <span style={{ color: accent }}>{project.code}</span>
+                <span className="text-faint">·</span>
+                <span className="text-muted">{project.primaryCategory}</span>
+                <span className="rounded-full border border-line-strong bg-ink/70 px-2.5 py-1 tracking-normal text-muted backdrop-blur-md">
+                  {project.implementationStatus}
+                </span>
+              </div>
             </div>
 
-            <div className="mt-6 space-y-6">
-              {/* Problem & Contribution */}
-              <div className="grid gap-4 sm:grid-cols-2">
-                <div className="rounded-lg border border-zinc-800 bg-zinc-950 p-4">
-                  <div className="mb-2 flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-zinc-400">
-                    <Target className="h-3.5 w-3.5 text-blue-400" />
+            {/* Scrollable body */}
+            <div className="overflow-y-auto p-5 sm:p-7">
+              <h3
+                id="modal-project-title"
+                className="text-2xl font-semibold tracking-[-0.03em] text-paper sm:text-3xl"
+              >
+                {project.title}
+              </h3>
+              <p
+                className="mt-1.5 font-serif text-lg italic leading-snug sm:text-xl"
+                style={{ color: accent }}
+              >
+                {project.subtitle}
+              </p>
+              <p className="mt-3 text-sm leading-relaxed text-muted">
+                {project.summary}
+              </p>
+
+              <div className="mt-6 grid gap-3 sm:grid-cols-2">
+                <div className="rounded-2xl border border-line bg-white/[0.02] p-4">
+                  <div className="mb-2 flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-faint">
+                    <Target className="h-3.5 w-3.5" style={{ color: accent }} aria-hidden="true" />
                     Problem
                   </div>
-                  <p className="text-xs leading-relaxed text-zinc-300">
+                  <p className="text-[13px] leading-relaxed text-paper/85">
                     {project.problemStatement}
                   </p>
                 </div>
-                <div className="rounded-lg border border-zinc-800 bg-zinc-950 p-4">
-                  <div className="mb-2 flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-zinc-400">
-                    <Cpu className="h-3.5 w-3.5 text-blue-400" />
-                    My Contribution
+                <div className="rounded-2xl border border-line bg-white/[0.02] p-4">
+                  <div className="mb-2 flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-faint">
+                    <Cpu className="h-3.5 w-3.5" style={{ color: accent }} aria-hidden="true" />
+                    My contribution
                   </div>
-                  <p className="text-xs leading-relaxed text-zinc-300">
+                  <p className="text-[13px] leading-relaxed text-paper/85">
                     {project.personalContribution}
                   </p>
                 </div>
               </div>
 
-              {/* Pipeline */}
-              <div className="rounded-lg border border-zinc-800 bg-zinc-950 p-4">
-                <div className="mb-3 flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-zinc-400">
-                  <Layers className="h-3.5 w-3.5 text-blue-400" />
-                  Architecture Stages
+              <div className="mt-6">
+                <div className="mb-3 flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-faint">
+                  <Layers className="h-3.5 w-3.5" style={{ color: accent }} aria-hidden="true" />
+                  Architecture stages
                 </div>
-                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <ol className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                   {project.pipeline.map((stage, index) => (
-                    <div
+                    <li
                       key={stage.id}
-                      className="rounded-lg border border-zinc-800 bg-[#111114] p-3"
+                      className="rounded-xl border border-line bg-white/[0.02] p-3.5"
                     >
-                      <div className="flex items-center justify-between">
-                        <span className="font-mono text-xs font-medium text-blue-400">
+                      <div className="flex items-center justify-between gap-2">
+                        <span
+                          className="font-mono text-[10px] uppercase tracking-[0.16em]"
+                          style={{ color: accent }}
+                        >
                           {stage.label}
                         </span>
-                        {index < project.pipeline.length - 1 && (
-                          <ArrowRight className="h-3.5 w-3.5 text-zinc-600" />
-                        )}
+                        <span className="font-mono text-[10px] text-faint">
+                          {String(index + 1).padStart(2, "0")}
+                        </span>
                       </div>
-                      <p className="mt-1 text-xs font-medium text-zinc-200">
+                      <p className="mt-1.5 text-[13px] font-medium text-paper">
                         {stage.component}
                       </p>
-                      <p className="mt-1 text-xs leading-relaxed text-zinc-400">
+                      <p className="mt-1 text-xs leading-relaxed text-muted">
                         {stage.detail}
                       </p>
-                    </div>
+                    </li>
                   ))}
-                </div>
+                </ol>
               </div>
 
-              {/* Engineering Challenges */}
-              <div>
-                <div className="mb-2 flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-zinc-400">
-                  <AlertTriangle className="h-3.5 w-3.5 text-amber-400" />
-                  Engineering Challenges
+              <div className="mt-6">
+                <div className="mb-2.5 flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-faint">
+                  <AlertTriangle className="h-3.5 w-3.5 text-amber-300/80" aria-hidden="true" />
+                  Engineering challenges
                 </div>
-                <ul className="space-y-1.5">
+                <ul className="space-y-2">
                   {project.engineeringChallenges.map((item) => (
                     <li
                       key={item}
-                      className="flex items-start gap-2 text-xs leading-relaxed text-zinc-300"
+                      className="flex items-start gap-2.5 text-[13px] leading-relaxed text-muted"
                     >
-                      <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-blue-400" />
+                      <span
+                        aria-hidden="true"
+                        className="mt-[0.6em] h-1 w-1 shrink-0 rounded-full"
+                        style={{ backgroundColor: accent }}
+                      />
                       <span>{item}</span>
                     </li>
                   ))}
                 </ul>
               </div>
+            </div>
 
-              {/* Footer Actions */}
-              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-zinc-800 pt-4">
-                <div className="flex flex-wrap gap-1.5">
-                  {project.techStack.slice(0, 6).map((tech) => (
-                    <span
-                      key={tech}
-                      className="rounded border border-zinc-800 bg-zinc-950 px-2 py-0.5 font-mono text-[11px] text-zinc-300"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-                <Link
-                  href={`/projects/${project.slug}`}
-                  onClick={onClose}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-blue-500"
-                >
-                  Open Full Case Study
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </Link>
+            {/* Footer actions */}
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line bg-ink px-5 py-4 sm:px-7">
+              <div className="flex flex-wrap gap-1.5">
+                {project.techStack.slice(0, 5).map((tech) => (
+                  <span
+                    key={tech}
+                    className="rounded-full border border-line bg-white/[0.02] px-2.5 py-1 font-mono text-[10px] text-muted"
+                  >
+                    {tech}
+                  </span>
+                ))}
+                {project.techStack.length > 5 ? (
+                  <span className="rounded-full border border-line px-2.5 py-1 font-mono text-[10px] text-faint">
+                    +{project.techStack.length - 5}
+                  </span>
+                ) : null}
               </div>
+              <Link
+                href={`/projects/${project.slug}`}
+                onClick={onClose}
+                className="inline-flex items-center gap-1.5 rounded-full bg-paper px-4 py-2 text-xs font-medium text-ink transition-colors hover:bg-accent"
+              >
+                Open full case study
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Link>
             </div>
           </motion.div>
         </div>
-      )}
+      ) : null}
     </AnimatePresence>
   );
 }
