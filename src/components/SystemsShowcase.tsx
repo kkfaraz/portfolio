@@ -1,95 +1,85 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowUpRight, Filter, RotateCcw, Boxes } from "lucide-react";
 import {
-  featuredSystems,
-  type FeaturedSystem,
+  ArrowUpRight,
+  Layers,
+  Lock,
+  ExternalLink,
+} from "lucide-react";
+import {
+  projectCaseStudies,
+  type ProjectCaseStudy,
   type ProjectCategory,
 } from "@/data/portfolio";
 import { ArchitectureModal } from "./ArchitectureModal";
+import { GitHubIcon } from "./SocialIcons";
 
 const categories: ProjectCategory[] = [
   "All",
   "Agentic AI",
+  "LLM & RAG",
   "Computer Vision",
-  "Full-Stack / SaaS",
-  "Automation",
-];
-
-const interactiveStackTags = [
-  "LangGraph",
-  "FastMCP",
-  "Grounding DINO",
-  "CLIP",
-  "SAM",
-  "Next.js",
-  "FastAPI",
-  "n8n",
-  "Docker",
-  "PostgreSQL",
-  "Supabase",
+  "Machine Learning",
+  "AI Products",
 ];
 
 export function SystemsShowcase() {
   const [selectedCategory, setSelectedCategory] =
     useState<ProjectCategory>("All");
-  const [selectedTech, setSelectedTech] = useState<string | null>(null);
-  const [activeSystem, setActiveSystem] = useState<FeaturedSystem | null>(null);
+  const [previewProject, setPreviewProject] =
+    useState<ProjectCaseStudy | null>(null);
 
-  const filteredSystems = useMemo(() => {
-    return featuredSystems.filter((sys) => {
-      const categoryMatch =
-        selectedCategory === "All" || sys.category === selectedCategory;
-      const techMatch =
-        !selectedTech ||
-        sys.techStack.some(
-          (t) => t.toLowerCase() === selectedTech.toLowerCase()
-        );
-      return categoryMatch && techMatch;
-    });
-  }, [selectedCategory, selectedTech]);
+  const filteredProjects = useMemo(() => {
+    if (selectedCategory === "All") return projectCaseStudies;
+    return projectCaseStudies.filter((p) =>
+      p.categories.includes(selectedCategory)
+    );
+  }, [selectedCategory]);
 
   return (
     <section
-      id="systems"
-      className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8"
+      id="projects"
+      className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:px-8"
     >
-      {/* Section Header */}
-      <div className="mb-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+      {/* Editorial Section Header */}
+      <div className="mb-10 flex flex-col justify-between gap-6 border-b border-zinc-800 pb-8 lg:flex-row lg:items-end">
         <div>
-          <span className="font-mono text-xs uppercase tracking-widest text-cyan-400">
-            01 // Featured Systems &amp; Architecture
+          <span className="font-mono text-xs uppercase tracking-widest text-blue-400">
+            01 // Featured Engineering &amp; Case Studies
           </span>
-          <h2 className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
-            Production AI &amp; Vision Architectures
+          <h2 className="mt-2 text-3xl font-semibold tracking-tight text-zinc-50 sm:text-4xl">
+            Selected AI Systems &amp; Research
           </h2>
-          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-400 sm:text-base">
-            Select any system to inspect the full engineering breakdown:
-            Problem, Architecture Pipeline, Stack, and Verified Impact.
+          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-zinc-400 sm:text-base">
+            Every system below is backed by inspected source repositories,
+            documented architecture trade-offs, and verifiable evaluation
+            boundaries. Open any case study for the complete 12-section
+            technical breakdown.
           </p>
         </div>
 
-        {/* Domain Category Filter Tabs */}
+        {/* Category Filter Tabs */}
         <div
           className="flex flex-wrap gap-2"
           role="tablist"
-          aria-label="Filter systems by domain"
+          aria-label="Filter projects by domain"
         >
           {categories.map((cat) => {
-            const isActive = selectedCategory === cat;
+            const active = selectedCategory === cat;
             return (
               <button
                 key={cat}
                 type="button"
                 role="tab"
-                aria-selected={isActive}
+                aria-selected={active}
                 onClick={() => setSelectedCategory(cat)}
-                className={`rounded-lg border px-3.5 py-2 font-mono text-xs transition-all ${
-                  isActive
-                    ? "border-indigo-500 bg-indigo-500/15 text-white shadow-[0_0_18px_rgba(99,102,241,0.25)]"
-                    : "border-[#1F2937] bg-[#111827]/70 text-slate-400 hover:border-slate-600 hover:text-slate-200"
+                className={`rounded-lg border px-3 py-1.5 font-mono text-xs transition-colors ${
+                  active
+                    ? "border-blue-500/70 bg-blue-500/15 text-blue-300"
+                    : "border-zinc-800 bg-[#111114] text-zinc-400 hover:border-zinc-700 hover:text-zinc-200"
                 }`}
               >
                 {cat}
@@ -99,168 +89,165 @@ export function SystemsShowcase() {
         </div>
       </div>
 
-      {/* Interactive Tech-Stack Filter Strip */}
-      <div className="mb-8 flex flex-wrap items-center gap-2 rounded-xl border border-[#1F2937] bg-[#111827]/60 px-4 py-3">
-        <span className="mr-1 inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-slate-400">
-          <Filter className="h-3.5 w-3.5 text-cyan-400" />
-          Stack Filter:
-        </span>
-        {interactiveStackTags.map((tag) => {
-          const active = selectedTech === tag;
-          return (
-            <button
-              key={tag}
-              type="button"
-              onClick={() => setSelectedTech(active ? null : tag)}
-              className={`rounded-md border px-2.5 py-1 font-mono text-[11px] transition-all ${
-                active
-                  ? "border-cyan-400 bg-cyan-500/15 text-cyan-200"
-                  : "border-[#1F2937] bg-[#0B0F19] text-slate-400 hover:border-indigo-500/50 hover:text-slate-200"
-              }`}
-            >
-              {tag}
-            </button>
-          );
-        })}
-        {(selectedTech || selectedCategory !== "All") && (
-          <button
-            type="button"
-            onClick={() => {
-              setSelectedTech(null);
-              setSelectedCategory("All");
-            }}
-            className="ml-auto inline-flex items-center gap-1 rounded-md border border-[#1F2937] px-2.5 py-1 font-mono text-[11px] text-slate-300 transition-colors hover:border-rose-500/40 hover:text-rose-300"
+      {/* Case Study Cards */}
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+        {filteredProjects.map((project, idx) => (
+          <motion.article
+            key={project.slug}
+            layout
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-40px" }}
+            transition={{ duration: 0.3, delay: idx * 0.04 }}
+            className="flex flex-col justify-between rounded-xl border border-zinc-800 bg-[#111114] p-6 transition-colors hover:border-zinc-700"
           >
-            <RotateCcw className="h-3 w-3" />
-            Reset
-          </button>
-        )}
-      </div>
-
-      {/* Systems Grid */}
-      {filteredSystems.length === 0 ? (
-        <div className="rounded-2xl border border-[#1F2937] bg-[#111827]/70 p-10 text-center">
-          <Boxes className="mx-auto h-8 w-8 text-slate-500" />
-          <p className="mt-3 text-sm text-slate-300">
-            No architecture matches both{" "}
-            <span className="font-mono text-indigo-300">{selectedCategory}</span>{" "}
-            and{" "}
-            <span className="font-mono text-cyan-300">{selectedTech}</span>.
-          </p>
-          <button
-            type="button"
-            onClick={() => {
-              setSelectedTech(null);
-              setSelectedCategory("All");
-            }}
-            className="mt-4 rounded-lg border border-indigo-500/40 bg-indigo-500/10 px-4 py-2 font-mono text-xs text-indigo-200 hover:bg-indigo-500/20"
-          >
-            Clear Filters
-          </button>
-        </div>
-      ) : (
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-          {filteredSystems.map((sys, idx) => (
-            <motion.article
-              key={sys.id}
-              layout
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-40px" }}
-              transition={{ duration: 0.4, delay: idx * 0.06 }}
-              onClick={() => setActiveSystem(sys)}
-              className="group relative flex cursor-pointer flex-col justify-between overflow-hidden rounded-2xl border border-[#1F2937] bg-[#111827]/85 p-6 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-indigo-500/60 hover:shadow-[0_0_38px_rgba(99,102,241,0.16)]"
-            >
-              {/* Subtle Hover Top Accent Line */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-400/70 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-              />
-
-              <div>
-                {/* Top Metadata Row */}
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex items-center gap-2">
-                    <span className="rounded border border-indigo-500/30 bg-indigo-500/10 px-2 py-0.5 font-mono text-[11px] text-indigo-300">
-                      {sys.code}
-                    </span>
-                    <span className="font-mono text-xs text-cyan-400">
-                      {sys.category}
-                    </span>
-                  </div>
-                  <span className="rounded-full border border-[#1F2937] bg-[#0B0F19] px-2.5 py-0.5 font-mono text-[11px] text-slate-300">
-                    {sys.metricsBadge}
+            <div>
+              {/* Top Meta */}
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="font-mono text-xs font-medium text-blue-400">
+                    {project.code}
+                  </span>
+                  <span className="text-zinc-700">·</span>
+                  <span className="font-mono text-xs text-zinc-400">
+                    {project.primaryCategory}
                   </span>
                 </div>
-
-                {/* Title & Subtitle */}
-                <h3 className="mt-4 text-xl font-bold tracking-tight text-white transition-colors group-hover:text-cyan-200">
-                  {sys.title}
-                </h3>
-                <p className="mt-1 text-sm font-medium text-indigo-300/90">
-                  {sys.subtitle}
-                </p>
-
-                {/* Summary */}
-                <p className="mt-3 text-sm leading-relaxed text-slate-400">
-                  {sys.summary}
-                </p>
-
-                {/* Compact Pipeline Preview */}
-                <div className="mt-4 flex flex-wrap items-center gap-1.5 rounded-lg border border-[#1F2937]/80 bg-[#0B0F19]/80 px-3 py-2">
-                  {sys.pipeline.map((step, i) => (
-                    <span
-                      key={step.label}
-                      className="inline-flex items-center gap-1.5 font-mono text-[11px] text-slate-300"
-                    >
-                      <span>{step.label}</span>
-                      {i < sys.pipeline.length - 1 && (
-                        <span className="text-indigo-400">-&gt;</span>
-                      )}
-                    </span>
-                  ))}
-                </div>
+                <span className="rounded-md border border-zinc-800 bg-zinc-950 px-2.5 py-0.5 font-mono text-[11px] text-zinc-300">
+                  {project.implementationStatus}
+                </span>
               </div>
 
-              {/* Footer: Tech Stack + Inspect Trigger */}
-              <div className="mt-6 flex items-end justify-between gap-4 border-t border-[#1F2937]/80 pt-4">
-                <div className="flex flex-wrap gap-1.5">
-                  {sys.techStack.slice(0, 5).map((tech) => (
-                    <span
-                      key={tech}
-                      className="rounded border border-[#1F2937] bg-[#0B0F19] px-2 py-0.5 font-mono text-[11px] text-slate-300"
+              {/* Title & Subtitle */}
+              <h3 className="mt-4 text-xl font-semibold tracking-tight text-zinc-50">
+                <Link
+                  href={`/projects/${project.slug}`}
+                  className="hover:text-blue-400 transition-colors"
+                >
+                  {project.title}
+                </Link>
+              </h3>
+              <p className="mt-1 text-sm text-zinc-400">{project.subtitle}</p>
+
+              {/* Problem & Solution */}
+              <div className="mt-4 space-y-2.5 border-t border-zinc-800/80 pt-4 text-xs leading-relaxed">
+                <p className="text-zinc-400">
+                  <span className="font-mono text-[11px] uppercase tracking-wider text-zinc-300">
+                    Problem:{" "}
+                  </span>
+                  {project.problemStatement}
+                </p>
+                <p className="text-zinc-400">
+                  <span className="font-mono text-[11px] uppercase tracking-wider text-zinc-300">
+                    Solution:{" "}
+                  </span>
+                  {project.solutionSummary}
+                </p>
+                <p className="text-zinc-400">
+                  <span className="font-mono text-[11px] uppercase tracking-wider text-blue-400">
+                    Contribution:{" "}
+                  </span>
+                  {project.personalContribution}
+                </p>
+              </div>
+
+              {/* Architecture Pipeline Strip */}
+              <div className="mt-4 grid grid-cols-2 gap-2 rounded-lg border border-zinc-800/80 bg-zinc-950 p-3 sm:grid-cols-4">
+                {project.pipeline.map((stage) => (
+                  <div key={stage.id} className="min-w-0">
+                    <p className="truncate font-mono text-[10px] text-blue-400">
+                      {stage.label}
+                    </p>
+                    <p className="mt-0.5 truncate text-[11px] text-zinc-300">
+                      {stage.component}
+                    </p>
+                  </div>
+                ))}
+              </div>
+
+              {/* Verified Evidence Metrics */}
+              <div className="mt-4 grid grid-cols-3 gap-2">
+                {project.verifiedMetrics.map((m) => (
+                  <div
+                    key={m.label}
+                    className="rounded-lg border border-zinc-800/70 bg-zinc-950/60 px-2.5 py-2"
+                  >
+                    <p className="font-mono text-xs font-semibold text-zinc-100">
+                      {m.value}
+                    </p>
+                    <p className="mt-0.5 truncate text-[10px] text-zinc-500">
+                      {m.label}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Stack & Card Actions */}
+            <div className="mt-6 border-t border-zinc-800 pt-4">
+              <div className="mb-4 flex flex-wrap gap-1.5">
+                {project.techStack.slice(0, 6).map((tech) => (
+                  <span
+                    key={tech}
+                    className="rounded border border-zinc-800 bg-zinc-950 px-2 py-0.5 font-mono text-[11px] text-zinc-300"
+                  >
+                    {tech}
+                  </span>
+                ))}
+                {project.techStack.length > 6 && (
+                  <span className="rounded border border-zinc-800 bg-zinc-950 px-2 py-0.5 font-mono text-[11px] text-zinc-500">
+                    +{project.techStack.length - 6}
+                  </span>
+                )}
+              </div>
+
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="flex items-center gap-3">
+                  {project.repoUrl ? (
+                    <a
+                      href={project.repoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 font-mono text-xs text-zinc-300 transition-colors hover:text-white"
                     >
-                      {tech}
-                    </span>
-                  ))}
-                  {sys.techStack.length > 5 && (
-                    <span className="rounded border border-[#1F2937] bg-[#0B0F19] px-2 py-0.5 font-mono text-[11px] text-slate-500">
-                      +{sys.techStack.length - 5}
+                      <GitHubIcon className="h-3.5 w-3.5 text-zinc-400" />
+                      GitHub
+                      <ExternalLink className="h-3 w-3 text-zinc-500" />
+                    </a>
+                  ) : (
+                    <span className="inline-flex items-center gap-1.5 font-mono text-xs text-zinc-500">
+                      <Lock className="h-3.5 w-3.5" />
+                      {project.repoLabel}
                     </span>
                   )}
                 </div>
 
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setActiveSystem(sys);
-                  }}
-                  className="inline-flex shrink-0 items-center gap-1 font-mono text-xs font-medium text-cyan-300 transition-colors group-hover:text-white"
-                >
-                  Inspect
-                  <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </button>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setPreviewProject(project)}
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-1.5 font-mono text-xs text-zinc-300 transition-colors hover:border-zinc-700 hover:text-white"
+                  >
+                    <Layers className="h-3.5 w-3.5 text-blue-400" />
+                    Quick View
+                  </button>
+                  <Link
+                    href={`/projects/${project.slug}`}
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-zinc-100 px-3 py-1.5 font-mono text-xs font-medium text-zinc-950 transition-colors hover:bg-blue-500 hover:text-white"
+                  >
+                    Case Study
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </Link>
+                </div>
               </div>
-            </motion.article>
-          ))}
-        </div>
-      )}
+            </div>
+          </motion.article>
+        ))}
+      </div>
 
-      {/* Interactive Modal/Drawer */}
       <ArchitectureModal
-        system={activeSystem}
-        onClose={() => setActiveSystem(null)}
+        project={previewProject}
+        onClose={() => setPreviewProject(null)}
       />
     </section>
   );

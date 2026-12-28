@@ -1,33 +1,39 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-background: #0b0f19;
-  --color-surface: #111827;
-  --color-border-subtle: #1f2937;
-  --color-accent-indigo: #6366f1;
-  --color-accent-cyan: #06b6d4;
+  --color-background: #09090b;
+  --color-surface: #111114;
+  --color-surface-elevated: #18181b;
+  --color-border-subtle: #27272a;
+  --color-border-strong: #3f3f46;
+  --color-accent: #3b82f6;
+  --color-accent-soft: #60a5fa;
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
 @layer base {
   html {
-    background-color: #0b0f19;
-    color: #f1f5f9;
+    background-color: #09090b;
+    color: #fafafa;
   }
 
   body {
-    background-color: #0b0f19;
+    background-color: #09090b;
+    color: #fafafa;
     overflow-x: hidden;
+  }
+
+  :focus-visible {
+    outline: 2px solid #60a5fa;
+    outline-offset: 2px;
   }
 }
 
-/* Subtle engineering blueprint grid background */
-.bg-engineering-grid {
-  background-image:
-    linear-gradient(to right, rgba(31, 41, 55, 0.35) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(31, 41, 55, 0.35) 1px, transparent 1px);
-  background-size: 48px 48px;
+/* Subtle editorial dot pattern (restrained contrast, no neon grid) */
+.bg-editorial-dots {
+  background-image: radial-gradient(rgba(161, 161, 170, 0.08) 1px, transparent 1px);
+  background-size: 28px 28px;
 }
 
 /* Custom sleek dark scrollbar */
@@ -37,16 +43,16 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #0b0f19;
+  background: #09090b;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #1f2937;
+  background: #27272a;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #374151;
+  background: #3f3f46;
 }
 
 @media print {

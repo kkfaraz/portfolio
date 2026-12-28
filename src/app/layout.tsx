@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, JetBrains_Mono } from "next/font/google";
+import { MotionConfig } from "framer-motion";
+import { developerProfile, siteConfig } from "@/data/portfolio";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -15,29 +17,56 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Faraz Khokhar | AI Systems Engineer & Agentic AI Architect",
+  metadataBase: new URL(siteConfig.url),
+  title: {
+    default:
+      "Faraz Khokhar | AI Engineer — Agentic AI, Machine Learning & Computer Vision",
+    template: "%s | Faraz Khokhar",
+  },
   description:
-    "Portfolio of Faraz Khokhar (Muhammad Faraz Liaqat Ali) — AI Systems Engineer specializing in Autonomous Multi-Agent Workflows (LangGraph, FastMCP), Open-Vocabulary Computer Vision (Grounding DINO, CLIP, SAM), and Full-Stack AI Systems.",
+    "AI Engineer building agentic AI systems, LLM applications, computer vision pipelines, and intelligent software products.",
+  alternates: {
+    canonical: "/",
+  },
   keywords: [
     "Faraz Khokhar",
     "Muhammad Faraz Liaqat Ali",
-    "AI Systems Engineer",
+    "AI Engineer",
     "Agentic AI",
-    "LangGraph",
+    "Machine Learning",
     "Computer Vision",
+    "LangGraph",
+    "LangChain",
+    "RAG",
+    "MCP",
     "Open-Vocabulary Object Detection",
     "Grounding DINO",
     "CLIP",
     "SAM",
     "FastAPI",
-    "Next.js",
   ],
+  authors: [{ name: developerProfile.shortName, url: siteConfig.url }],
+  creator: developerProfile.shortName,
   openGraph: {
-    title: "Faraz Khokhar | AI Systems Engineer & Agentic AI Architect",
+    title:
+      "Faraz Khokhar | AI Engineer — Agentic AI, Machine Learning & Computer Vision",
     description:
-      "Architecting Autonomous AI Agents & Production Vision Systems.",
-    siteName: "kkfaraz/portfolio",
+      "AI Engineer building agentic AI systems, LLM applications, computer vision pipelines, and intelligent software products.",
+    url: siteConfig.url,
+    siteName: "Faraz Khokhar — AI Engineer",
     type: "website",
+    locale: "en_US",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title:
+      "Faraz Khokhar | AI Engineer — Agentic AI, Machine Learning & Computer Vision",
+    description:
+      "AI Engineer building agentic AI systems, LLM applications, computer vision pipelines, and intelligent software products.",
+  },
+  robots: {
+    index: true,
+    follow: true,
   },
 };
 
@@ -46,13 +75,47 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const personSchema = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: developerProfile.shortName,
+    alternateName: developerProfile.fullName,
+    jobTitle: "AI Engineer",
+    description: developerProfile.summary,
+    url: siteConfig.url,
+    email: `mailto:${developerProfile.contactEmail}`,
+    sameAs: [developerProfile.github, developerProfile.linkedin],
+    alumniOf: {
+      "@type": "CollegeOrUniversity",
+      name: "GIFT University",
+    },
+    worksFor: {
+      "@type": "Organization",
+      name: "Blockrithms",
+    },
+    knowsAbout: [
+      "Agentic AI",
+      "Large Language Models",
+      "Retrieval-Augmented Generation",
+      "Computer Vision",
+      "Open-Vocabulary Object Detection",
+      "Machine Learning",
+      "Python",
+      "FastAPI",
+    ],
+  };
+
   return (
     <html
       lang="en"
       className={`${geistSans.variable} ${jetbrainsMono.variable} dark scroll-smooth antialiased`}
     >
-      <body className="min-h-screen bg-[#0B0F19] text-slate-100 font-sans selection:bg-indigo-500/30 selection:text-cyan-200">
-        {children}
+      <body className="min-h-screen bg-[#09090B] text-zinc-50 font-sans selection:bg-blue-500/25 selection:text-blue-200">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
+        />
+        <MotionConfig reducedMotion="user">{children}</MotionConfig>
       </body>
     </html>
   );
