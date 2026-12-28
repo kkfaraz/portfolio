@@ -63,7 +63,7 @@ export function HowIEngineer() {
       <div className="relative mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-12">
         <div id="engineering-heading">
           <SectionHeading
-            index="03"
+            index="04"
             label="How I Engineer"
             title={
               <>

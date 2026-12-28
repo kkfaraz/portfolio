@@ -302,10 +302,10 @@ export const engineeringHighlights: EngineeringHighlight[] = [
   },
   {
     code: "04 // VERIFIED SYSTEMS",
-    value: "4 Flagships",
+    value: "6 Flagships",
     label: "Agentic, RAG, Vision & SaaS Engineering",
     evidence:
-      "X-Intel, Corithm, Open-Vocabulary Object Detection, and AI Ad Intelligence backed by real repositories.",
+      "X-Intel, Corithm, Open-Vocabulary Object Detection, AI Ad Intelligence, CloseChase and OSOD Benchmark, with a complete archive of supporting work.",
   },
 ];
 
@@ -1165,7 +1165,7 @@ export const experienceEntries: ExperienceEntry[] = [
     summary:
       "Developed applied ML/DL services, RAG document-intelligence chatbots, real-time voice AI workflows, and automated lead-generation pipelines.",
     contributions: [
-      "Engineered a real-time Voice AI Assistant for Toothsi Dental Clinic using Retell AI, Deepgram, ElevenLabs, and n8n to automate appointment scheduling (targeting <200ms turn-taking latency).",
+      "Worked on a real-time Voice AI appointment workflow for Toothsi Dental Clinic using Retell AI, Deepgram, ElevenLabs, and n8n, designed around a sub-200 ms turn-taking target documented in internal notes (not an independently benchmarked result).",
       "Built multi-step AI automation agents for Instagram and LinkedIn prospecting workflows, reducing repetitive manual outreach effort in daily operations.",
       "Developed RAG chatbots and document-intelligence workflows using LangChain, vector embeddings, and Python APIs alongside supervised ML model evaluation.",
     ],

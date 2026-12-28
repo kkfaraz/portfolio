@@ -21,7 +21,7 @@ export function EngineeringNotes() {
             <Reveal>
               <p className="inline-flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.24em] text-accent">
                 <span className="h-px w-8 bg-accent/60" aria-hidden="true" />
-                Engineering Notes
+                08 — Engineering Notes
               </p>
             </Reveal>
             <Reveal delay={0.06}>

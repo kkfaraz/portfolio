@@ -8,7 +8,8 @@ Cinematic, editorial portfolio for **Muhammad Faraz**, AI Engineer working acros
 - **Role:** AI Engineer · Agentic AI, Machine Learning & Computer Vision
 - **Repository:** `https://github.com/kkfaraz/portfolio`
 - **Core stack:** Python, LangGraph, FastMCP, FastAPI, Next.js, TypeScript, Grounding DINO, CLIP, SAM, n8n, Docker, PostgreSQL / Supabase
-- **Source of truth:** all copy, project data, pipeline stages, metrics and credentials live in `src/data/portfolio.ts`
+- **Sources of truth:** profile copy, flagship case studies, experience and education live in `src/data/portfolio.ts`; the canonical master project registry for every archive entry lives in `src/data/projects.ts`. Archive counts, filters and detail routes are generated from the registry.
+- **Project coverage:** 27 verified works — 25 projects (6 flagship case studies + 19 archived applied AI, data-science and software projects) and 2 research manuscripts. See [`docs/PROJECT_INVENTORY.md`](docs/PROJECT_INVENTORY.md) for the discovery log, reconciliation table, excluded repositories and verification caveats, and [`docs/QA_REPORT.md`](docs/QA_REPORT.md) for the route, interaction, responsive, accessibility, reduced-motion, image-preservation and deployment-readiness checks.
 
 ## Design System
 
@@ -22,15 +23,18 @@ Cinematic, editorial portfolio for **Muhammad Faraz**, AI Engineer working acros
 
 - **Hero:** positioning line, "Muhammad Faraz / Engineering Intelligence." editorial headline, supporting headline, professional introduction, focus pillars, full-frame portrait plate with lightbox, CTAs and social links.
 - **About:** editorial introduction, six engineering focus areas and an evidence band sourced from verified profile data.
-- **Selected Work:** 6 projects from `src/data/portfolio.ts` (3 featured editorial rows + 3 compact cards on "All"), category filters, per-project generated SVG schematics (`ProjectArt`, never scaled on hover), and a quick-view architecture dialog.
-- **How I Engineer:** tabbed, stepped architecture flows for the featured projects using the real `pipeline` data.
-- **Technical Arsenal:** tabbed expertise domains with proficiency tiers.
-- **Experience & Education:** timeline plus education, research and credentials.
-- **Engineering Notes:** accordion of working principles.
-- **Contact:** closing CTA, email/phone/social channels, copy-email action and the `/api/contact` form (falls back to a mailto draft when `RESEND_API_KEY` is not configured).
-- **Case studies:** `/projects/[slug]` editorial pages with numbered sections, sticky desktop contents with scroll-spy, sticky mobile section chips (`CaseStudyNav`), the shared `ArchitectureFlow`, data flow, challenges, evaluation, limitations and next-project navigation.
+- **Selected Work (02):** 6 flagship case studies from `src/data/portfolio.ts` (3 featured editorial rows + 3 compact cards on "All"), category filters, per-project generated SVG schematics (`ProjectArt`, never scaled on hover), and a quick-view architecture dialog.
+- **Complete Project Archive (03):** all 27 registry entries shown by default, domain filters with live counts, a numbered interactive list with a desktop live-preview panel (flagship schematic or typographic archive card), and mobile rows that carry their own summary. Non-flagship entries never fabricate screenshots.
+- **How I Engineer (04):** tabbed, stepped architecture flows for the flagship projects using the real `pipeline` data.
+- **Technical Arsenal (05):** tabbed expertise domains with proficiency tiers.
+- **Experience (06):** chronological roles and research contributions with verification notes.
+- **Education & Research (07):** degree, FYP distinction, coursework and the two in-progress manuscript records with links to their archive detail pages.
+- **Engineering Notes (08):** accordion of working principles.
+- **Contact (09):** closing CTA, email/phone/social channels, copy-email action and the `/api/contact` form (falls back to a mailto draft when `RESEND_API_KEY` is not configured).
+- **Flagship case studies:** `/projects/[slug]` editorial pages with numbered sections, sticky desktop contents with scroll-spy, sticky mobile section chips (`CaseStudyNav`), the shared `ArchitectureFlow`, data flow, challenges, evaluation, limitations and next-project navigation.
+- **Archive detail pages:** `/archive/[slug]` concise records for the 19 archived projects and 2 manuscripts — verification and provenance, problem, why it matters, contribution, approach, workflow, challenges, evaluation, results, status, limitations and links. Content depth follows available evidence rather than padding every entry into a flagship case study.
 - **Resume:** `/resume` restyled to match, with a print button (`PrintResumeButton`).
-- **SEO:** title "Muhammad Faraz | AI Engineer — Agentic AI, Machine Learning & Computer Vision", the matching description, Open Graph/Twitter metadata, a dynamic `/opengraph-image`, `src/app/icon.svg` favicon, JSON-LD (`ProfilePage`, `Person`, `WebSite`), `sitemap.ts` and `robots.ts`.
+- **SEO:** title "Muhammad Faraz | AI Engineer — Agentic AI, Machine Learning & Computer Vision", the matching description, Open Graph/Twitter metadata, a dynamic `/opengraph-image`, `src/app/icon.svg` favicon, JSON-LD (`ProfilePage`, `Person`, `WebSite`), case-study and archive metadata, `sitemap.ts` (home, resume, six flagship routes and 21 archive routes) and `robots.ts`.
 
 ## Local Development
 

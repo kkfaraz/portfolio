@@ -23,7 +23,7 @@ export function EducationResearchSection() {
             <Reveal>
               <p className="inline-flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.24em] text-accent">
                 <span className="h-px w-8 bg-accent/60" aria-hidden="true" />
-                Education &amp; Research
+                07 — Education &amp; Research
               </p>
             </Reveal>
             <Reveal delay={0.06}>
@@ -163,6 +163,20 @@ export function EducationResearchSection() {
                     <p className="mt-2 text-[13px] leading-relaxed text-muted">
                       {paper.summary}
                     </p>
+                    <Link
+                      href={`/archive/${
+                        index === 0
+                          ? "training-free-nod-manuscript"
+                          : "training-free-ovd-survey"
+                      }`}
+                      className="group mt-4 inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-accent transition-colors hover:text-paper"
+                    >
+                      Open manuscript record
+                      <ArrowUpRight
+                        className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                        aria-hidden="true"
+                      />
+                    </Link>
                   </motion.article>
                 ))}
               </div>

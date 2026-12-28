@@ -3,6 +3,7 @@ import { CursorGlow } from "@/components/CursorGlow";
 import { HeroSection } from "@/components/HeroSection";
 import { AboutSection } from "@/components/AboutSection";
 import { SelectedWork } from "@/components/SelectedWork";
+import { ProjectArchive } from "@/components/ProjectArchive";
 import { HowIEngineer } from "@/components/HowIEngineer";
 import { TechnicalArsenal } from "@/components/TechnicalArsenal";
 import { ExperienceTimeline } from "@/components/ExperienceTimeline";
@@ -19,6 +20,7 @@ export default function HomePage() {
         <HeroSection />
         <AboutSection />
         <SelectedWork />
+        <ProjectArchive />
         <HowIEngineer />
         <TechnicalArsenal />
         <ExperienceTimeline />

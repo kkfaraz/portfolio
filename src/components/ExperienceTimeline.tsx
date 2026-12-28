@@ -15,8 +15,8 @@ export function ExperienceTimeline() {
       <div className="mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-12">
         <div id="experience-heading">
           <SectionHeading
-            index="05"
-            label="Experience & Research"
+            index="06"
+            label="Experience"
             title={
               <>
                 Work that shipped,
