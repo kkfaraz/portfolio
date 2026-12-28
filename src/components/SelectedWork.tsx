@@ -231,7 +231,8 @@ function FeaturedProjectRow({
         }`}
       >
         <div className="relative aspect-[16/10] overflow-hidden rounded-3xl border border-line bg-surface sm:aspect-[16/11]">
-          <div className="absolute inset-0 transition-transform duration-[1400ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.035]">
+          {/* Artwork is never scaled, cropped or zoomed on hover. */}
+          <div className="absolute inset-0">
             <ProjectArt slug={project.slug} className="h-full w-full" />
           </div>
 
@@ -416,10 +417,7 @@ function CompactProjectCard({
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-ink-soft transition-[border-color,transform] duration-500 hover:-translate-y-1 hover:border-line-strong">
       <div className="relative aspect-[16/10] overflow-hidden border-b border-line">
-        <ProjectArt
-          slug={project.slug}
-          className="h-full w-full transition-transform duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
-        />
+        <ProjectArt slug={project.slug} className="h-full w-full" />
         <span className="absolute left-4 top-4 rounded-full border border-white/10 bg-ink/65 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-paper backdrop-blur-md">
           {project.code}
         </span>

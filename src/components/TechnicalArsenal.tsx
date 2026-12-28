@@ -121,7 +121,7 @@ export function TechnicalArsenal() {
                         : "border-line bg-transparent hover:bg-white/[0.02] lg:border-transparent"
                     }`}
                   >
-                    <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-faint lg:block">
+                    <span className="hidden font-mono text-[10px] uppercase tracking-[0.2em] text-faint lg:block">
                       {group.code}
                     </span>
                     <span

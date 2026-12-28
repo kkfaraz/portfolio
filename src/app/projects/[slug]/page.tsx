@@ -3,28 +3,21 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ExternalLink, Lock } from "lucide-react";
-import { projectCaseStudies, type ProjectCaseStudy } from "@/data/portfolio";
+import {
+  developerProfile,
+  projectCaseStudies,
+  type ProjectCaseStudy,
+} from "@/data/portfolio";
 import { Navbar } from "@/components/Navbar";
 import { ContactFooter } from "@/components/ContactFooter";
 import { ArchitectureFlow } from "@/components/ArchitectureFlow";
-import { ProjectArt, projectAccent } from "@/components/ProjectArt";
+import {
+  CaseStudyMobileNav,
+  CaseStudySidebar,
+} from "@/components/CaseStudyNav";
+import { projectAccent } from "@/components/ProjectArt";
 import { GitHubIcon } from "@/components/SocialIcons";
 import { Reveal } from "@/components/motion/Reveal";
-
-const SECTIONS = [
-  { id: "overview", num: "01", title: "Overview" },
-  { id: "problem", num: "02", title: "Problem & Motivation" },
-  { id: "context", num: "03", title: "Business / Research Context" },
-  { id: "solution", num: "04", title: "Proposed Solution" },
-  { id: "architecture", num: "05", title: "System Architecture" },
-  { id: "data-flow", num: "06", title: "Data Flow" },
-  { id: "orchestration", num: "07", title: "Model & Orchestration" },
-  { id: "infrastructure", num: "08", title: "Backend & Infrastructure" },
-  { id: "challenges", num: "09", title: "Technical Challenges" },
-  { id: "evaluation", num: "10", title: "Evaluation & Testing" },
-  { id: "results", num: "11", title: "Results & Limitations" },
-  { id: "future", num: "12", title: "Future Improvements" },
-] as const;
 
 export function generateStaticParams() {
   return projectCaseStudies.map((project) => ({ slug: project.slug }));
@@ -49,15 +42,24 @@ export async function generateMetadata({
       canonical: `/projects/${project.slug}`,
     },
     openGraph: {
-      title: `${project.title} | Faraz Khokhar`,
+      title: `${project.title} | ${developerProfile.displayName}`,
       description: project.summary,
       type: "article",
       url: `/projects/${project.slug}`,
+      images: [
+        {
+          url: "/opengraph-image",
+          width: 1200,
+          height: 630,
+          alt: `${developerProfile.displayName} — AI Engineer | Agentic AI, Machine Learning & Computer Vision`,
+        },
+      ],
     },
     twitter: {
       card: "summary_large_image",
-      title: `${project.title} | Faraz Khokhar`,
+      title: `${project.title} | ${developerProfile.displayName}`,
       description: project.summary,
+      images: ["/opengraph-image"],
     },
   };
 }
@@ -80,7 +82,7 @@ export default async function ProjectCaseStudyPage({
   const nextAccent = projectAccent(nextProject.slug);
 
   return (
-    <div id="top" className="relative min-h-screen bg-ink text-paper">
+    <div id="top" className="relative min-h-screen text-paper">
       <Navbar />
 
       <main id="main-content">
@@ -227,38 +229,16 @@ function CaseStudyBody({
   const study = project.caseStudy;
 
   return (
-    <div className="mx-auto grid max-w-[1400px] gap-10 px-5 py-14 sm:px-8 lg:grid-cols-12 lg:gap-14 lg:px-12 lg:py-20">
-      {/* Sticky contents */}
+    <div className="mx-auto max-w-[1400px] px-5 py-14 sm:px-8 lg:px-12 lg:py-20">
+      <CaseStudyMobileNav />
+      <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
+      {/* Sticky contents with scroll-spy */}
       <aside className="hidden lg:col-span-3 lg:block">
-        <div className="sticky top-24">
-          <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-faint">
-            Contents
-          </p>
-          <nav aria-label="Case study sections" className="mt-4 border-l border-line">
-            {SECTIONS.map((section) => (
-              <a
-                key={section.id}
-                href={`#${section.id}`}
-                className="-ml-px flex items-baseline gap-3 border-l-2 border-transparent py-1.5 pl-4 text-[13px] leading-snug text-muted transition-colors hover:border-accent hover:text-paper"
-              >
-                <span className="font-mono text-[10px] text-faint">
-                  {section.num}
-                </span>
-                {section.title}
-              </a>
-            ))}
-          </nav>
-
-          <div className="mt-8 hidden overflow-hidden rounded-2xl border border-line xl:block">
-            <ProjectArt
-              slug={project.slug}
-              className="aspect-[4/3] w-full"
-            />
-          </div>
-          <p className="mt-3 hidden font-mono text-[9px] uppercase tracking-[0.18em] text-faint xl:block">
-            {project.code} — {project.primaryCategory}
-          </p>
-        </div>
+        <CaseStudySidebar
+          slug={project.slug}
+          code={project.code}
+          category={project.primaryCategory}
+        />
       </aside>
 
       {/* Sections */}
@@ -387,6 +367,7 @@ function CaseStudyBody({
           <BulletList items={study.futureImprovements} accent={accent} />
         </CaseSection>
       </article>
+      </div>
     </div>
   );
 }

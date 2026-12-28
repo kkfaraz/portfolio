@@ -15,6 +15,7 @@ import { developerProfile } from "@/data/portfolio";
 import { EASE_OUT } from "./motion/Reveal";
 
 const NAV_LINKS = [
+  { label: "About", href: "/#about", id: "about", index: "01" },
   { label: "Work", href: "/#work", id: "work", index: "02" },
   { label: "Engineering", href: "/#engineering", id: "engineering", index: "03" },
   { label: "Expertise", href: "/#expertise", id: "expertise", index: "04" },
@@ -102,13 +103,13 @@ export function Navbar() {
             >
               <span
                 aria-hidden="true"
-                className="flex h-8 w-8 items-center justify-center rounded-full border border-line-strong bg-white/[0.03] font-serif text-[15px] italic leading-none text-paper transition-colors group-hover:border-accent/70 group-hover:text-accent"
+                className="flex h-8 w-8 items-center justify-center rounded-full border border-line-strong bg-white/[0.03] font-serif text-[13px] italic leading-none text-paper transition-colors group-hover:border-accent/70 group-hover:text-accent"
               >
-                F
+                MF
               </span>
               <span className="flex flex-col leading-none">
                 <span className="text-[13px] font-semibold tracking-tight text-paper">
-                  Faraz Khokhar
+                  {developerProfile.displayName}
                 </span>
                 <span className="mt-1 font-mono text-[9px] uppercase tracking-[0.22em] text-faint">
                   AI Engineer
@@ -118,7 +119,7 @@ export function Navbar() {
 
             {/* Desktop navigation */}
             <nav
-              className="hidden items-center gap-0.5 md:flex"
+              className="hidden items-center gap-0.5 lg:flex"
               aria-label="Primary"
             >
               {NAV_LINKS.map((link) => {
@@ -128,7 +129,7 @@ export function Navbar() {
                     key={link.id}
                     href={link.href}
                     aria-current={isActive ? "location" : undefined}
-                    className={`relative rounded-full px-3.5 py-2 text-[13px] transition-colors lg:px-4 ${
+                    className={`relative rounded-full px-3 py-2 text-[13px] transition-colors xl:px-4 ${
                       isActive
                         ? "text-paper"
                         : "text-muted hover:text-paper"
@@ -163,7 +164,7 @@ export function Navbar() {
               <button
                 type="button"
                 onClick={() => setMobileOpen((prev) => !prev)}
-                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-line-strong bg-white/[0.03] text-paper transition-colors hover:border-accent/60 md:hidden"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-line-strong bg-white/[0.03] text-paper transition-colors hover:border-accent/60 lg:hidden"
                 aria-expanded={mobileOpen}
                 aria-controls="mobile-menu"
                 aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
@@ -196,7 +197,7 @@ export function Navbar() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25, ease: EASE_OUT }}
-            className="fixed inset-0 z-40 overflow-y-auto bg-ink/95 px-5 pb-10 pt-24 backdrop-blur-xl md:hidden"
+            className="fixed inset-0 z-40 overflow-y-auto bg-ink/95 px-5 pb-10 pt-24 backdrop-blur-xl lg:hidden"
           >
             <nav aria-label="Mobile navigation" className="flex flex-col">
               {NAV_LINKS.map((link, index) => (

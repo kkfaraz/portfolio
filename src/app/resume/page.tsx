@@ -13,7 +13,7 @@ import { PrintResumeButton } from "@/components/PrintResumeButton";
 export const metadata: Metadata = {
   title: "Resume",
   description:
-    "Curriculum Vitae of Faraz Khokhar (Muhammad Faraz Liaqat Ali) — AI Engineer specializing in Agentic AI, LLMs, RAG, and Computer Vision.",
+    "Curriculum Vitae of Muhammad Faraz (Muhammad Faraz Liaqat Ali) — AI Engineer specializing in Agentic AI, LLMs, RAG, and Computer Vision.",
   alternates: {
     canonical: "/resume",
   },

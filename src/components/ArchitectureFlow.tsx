@@ -47,7 +47,9 @@ export function ArchitectureFlow({
 
   const safeActive = Math.min(active, stages.length - 1);
   const current = stages[safeActive];
-  const canPlay = !reduced && stages.length > 1;
+  // Rendered for every multi-stage flow (CSS hides it under reduced motion)
+  // so server and client markup always match during hydration.
+  const canPlay = stages.length > 1;
   const progress = stages.length > 1 ? safeActive / (stages.length - 1) : 1;
 
   return (
@@ -76,7 +78,7 @@ export function ArchitectureFlow({
                   ? "Pause architecture walkthrough"
                   : "Play architecture walkthrough"
               }
-              className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-line-strong bg-white/[0.03] text-muted transition-colors hover:border-accent/60 hover:text-paper"
+              className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-line-strong bg-white/[0.03] text-muted transition-colors hover:border-accent/60 hover:text-paper motion-reduce:hidden"
             >
               {playing ? (
                 <Pause className="h-3 w-3" aria-hidden="true" />

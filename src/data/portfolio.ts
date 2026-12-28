@@ -141,17 +141,25 @@ export const siteConfig = {
 };
 
 export const developerProfile = {
-  shortName: "Faraz Khokhar",
+  /** Primary professional display name used across the entire visible site. */
+  shortName: "Muhammad Faraz",
   displayName: "Muhammad Faraz",
+  /** Formal identity — retained for metadata and professional documents. */
   fullName: "Muhammad Faraz Liaqat Ali",
+  /** Former portfolio display name, kept as an alternate name in structured data only. */
+  formerDisplayName: "Faraz Khokhar",
   positioning: "AI Engineer | Agentic AI | Machine Learning & Computer Vision",
   headline:
     "Building intelligent systems, autonomous workflows, and computer vision pipelines.",
   heroTagline: "Engineering Intelligence.",
   heroSecondary:
-    "Building autonomous AI systems, intelligent workflows & computer vision solutions.",
+    "Building Intelligent Systems, Autonomous AI Workflows & Computer Vision Solutions.",
   heroDescription:
-    "I build intelligent software systems that combine agentic AI, LLM applications, machine learning and modern software engineering to solve practical problems.",
+    "I am an AI Engineer focused on designing and building intelligent software systems, agentic AI workflows, LLM-powered applications, machine learning pipelines and computer vision solutions.",
+  aboutParagraphs: [
+    "I am an AI Engineer focused on designing and building intelligent software systems, agentic AI workflows, LLM-powered applications, machine learning pipelines and computer vision solutions.",
+    "My work combines applied AI research, system architecture, backend engineering and modern software development to transform complex technical challenges into practical intelligent products.",
+  ],
   summary:
     "I am an AI Engineer focused on building intelligent software systems, agentic AI workflows, computer vision pipelines, LLM-powered applications, and scalable AI-enabled products. My work combines machine learning, applied research, AI orchestration, backend engineering, and modern software architecture to transform complex problems into practical engineering solutions.",
   availabilityText: "Open to AI Engineering Roles",
@@ -160,7 +168,10 @@ export const developerProfile = {
   github: "https://github.com/kkfaraz",
   linkedin: "https://www.linkedin.com/in/kkfaraz/",
   resumePath: "/resume",
-  profileImage: "/images/profile.webp",
+  /** Original, untouched source asset. Rendered at its intrinsic aspect ratio. */
+  profileImage: "/images/profile.png",
+  profileImageWidth: 1672,
+  profileImageHeight: 941,
   focusPillars: [
     "Agentic AI",
     "LLMs & RAG",
@@ -1142,7 +1153,11 @@ export const experienceEntries: ExperienceEntry[] = [
   },
   {
     id: "nexltech",
-    period: "Apr 2025 – Dec 2025",
+    // TODO(verify): records conflict — earlier CV/portfolio notes cite a
+    // six-month 2025 internship, while the most recent data listed
+    // Apr 2025 – Dec 2025. Only the confirmed year is displayed until the
+    // exact start/end months are verified against the appointment letter.
+    period: "2025",
     role: "AI & Machine Learning Engineer (Intern)",
     organization: "NexlTech",
     employmentType: "Internship · Onsite",

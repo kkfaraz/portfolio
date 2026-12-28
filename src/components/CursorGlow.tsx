@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import {
   motion,
   useMotionValue,
@@ -14,14 +14,20 @@ import {
  */
 export function CursorGlow() {
   const reduced = useReducedMotion();
+  // Starts disabled on both server and client so hydration always matches;
+  // enabled after mount only for fine-pointer, non-reduced-motion visitors.
+  const [enabled, setEnabled] = useState(false);
   const x = useMotionValue(-1000);
   const y = useMotionValue(-1000);
   const springX = useSpring(x, { stiffness: 120, damping: 22, mass: 0.35 });
   const springY = useSpring(y, { stiffness: 120, damping: 22, mass: 0.35 });
 
   useEffect(() => {
-    if (reduced) return;
-    if (!window.matchMedia("(pointer: fine)").matches) return;
+    if (reduced || !window.matchMedia("(pointer: fine)").matches) return;
+
+    // Enable in the next frame so the effect does not trigger a synchronous
+    // cascading render; the first client render still matches the server.
+    const enableFrame = window.requestAnimationFrame(() => setEnabled(true));
 
     const handleMove = (event: PointerEvent) => {
       if (event.pointerType !== "mouse") return;
@@ -36,12 +42,13 @@ export function CursorGlow() {
     window.addEventListener("pointermove", handleMove, { passive: true });
     document.documentElement.addEventListener("pointerleave", handleLeave);
     return () => {
+      window.cancelAnimationFrame(enableFrame);
       window.removeEventListener("pointermove", handleMove);
       document.documentElement.removeEventListener("pointerleave", handleLeave);
     };
   }, [reduced, x, y]);
 
-  if (reduced) return null;
+  if (!enabled) return null;
 
   return (
     <motion.div

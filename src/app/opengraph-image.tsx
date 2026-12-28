@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 import { siteConfig } from "@/data/portfolio";
 
 export const alt =
-  "Faraz Khokhar — AI Engineer | Agentic AI & Computer Vision";
+  "Muhammad Faraz | AI Engineer — Agentic AI, Machine Learning & Computer Vision";
 export const size = {
   width: 1200,
   height: 630,
@@ -78,7 +78,7 @@ export default function OpenGraphImage() {
                 letterSpacing: "-0.02em",
               }}
             >
-              FK
+              MF
             </div>
             <span
               style={{
@@ -119,7 +119,7 @@ export default function OpenGraphImage() {
               fontWeight: 700,
             }}
           >
-            Faraz Khokhar
+            Muhammad Faraz
           </div>
           <div
             style={{

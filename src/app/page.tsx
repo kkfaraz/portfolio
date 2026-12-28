@@ -1,7 +1,7 @@
 import { Navbar } from "@/components/Navbar";
 import { CursorGlow } from "@/components/CursorGlow";
 import { HeroSection } from "@/components/HeroSection";
-import { HighlightsStrip } from "@/components/HighlightsStrip";
+import { AboutSection } from "@/components/AboutSection";
 import { SelectedWork } from "@/components/SelectedWork";
 import { HowIEngineer } from "@/components/HowIEngineer";
 import { TechnicalArsenal } from "@/components/TechnicalArsenal";
@@ -12,12 +12,12 @@ import { ContactFooter } from "@/components/ContactFooter";
 
 export default function HomePage() {
   return (
-    <div id="top" className="relative min-h-screen bg-ink text-paper">
+    <div id="top" className="relative min-h-screen text-paper">
       <CursorGlow />
       <Navbar />
       <main id="main-content">
         <HeroSection />
-        <HighlightsStrip />
+        <AboutSection />
         <SelectedWork />
         <HowIEngineer />
         <TechnicalArsenal />

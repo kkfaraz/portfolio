@@ -101,6 +101,129 @@
 }
 
 /* ------------------------------------------------------------------ */
+/* Cosmic atmosphere — fixed starfield + layered light behind content  */
+/* ------------------------------------------------------------------ */
+
+.cosmic-field {
+  background-color: #07070a;
+  background-image: radial-gradient(
+      ellipse 75% 55% at 86% -4%,
+      rgba(109, 139, 255, 0.13),
+      transparent 62%
+    ),
+    radial-gradient(
+      ellipse 55% 45% at 4% 34%,
+      rgba(167, 139, 250, 0.06),
+      transparent 66%
+    ),
+    radial-gradient(
+      ellipse 60% 40% at 50% 108%,
+      rgba(109, 139, 255, 0.07),
+      transparent 65%
+    );
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+.cosmic-field::before,
+.cosmic-field::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-repeat: repeat;
+}
+
+.cosmic-field::before {
+  background-image: radial-gradient(
+      1px 1px at 40px 60px,
+      rgba(255, 255, 255, 0.52),
+      transparent 100%
+    ),
+    radial-gradient(
+      1px 1px at 220px 140px,
+      rgba(255, 255, 255, 0.3),
+      transparent 100%
+    ),
+    radial-gradient(
+      1.4px 1.4px at 360px 300px,
+      rgba(180, 198, 255, 0.42),
+      transparent 100%
+    ),
+    radial-gradient(
+      1px 1px at 120px 400px,
+      rgba(255, 255, 255, 0.26),
+      transparent 100%
+    ),
+    radial-gradient(
+      1px 1px at 500px 470px,
+      rgba(255, 255, 255, 0.38),
+      transparent 100%
+    ),
+    radial-gradient(
+      1px 1px at 80px 250px,
+      rgba(255, 255, 255, 0.2),
+      transparent 100%
+    ),
+    radial-gradient(
+      1px 1px at 300px 30px,
+      rgba(255, 255, 255, 0.28),
+      transparent 100%
+    );
+  background-size: 560px 560px;
+}
+
+.cosmic-field::after {
+  background-image: radial-gradient(
+      1.6px 1.6px at 120px 180px,
+      rgba(222, 230, 255, 0.55),
+      transparent 100%
+    ),
+    radial-gradient(
+      1.2px 1.2px at 640px 90px,
+      rgba(255, 255, 255, 0.34),
+      transparent 100%
+    ),
+    radial-gradient(
+      1.4px 1.4px at 420px 620px,
+      rgba(180, 198, 255, 0.42),
+      transparent 100%
+    ),
+    radial-gradient(
+      1.2px 1.2px at 780px 460px,
+      rgba(255, 255, 255, 0.3),
+      transparent 100%
+    );
+  background-size: 880px 880px;
+  animation: star-twinkle 9s ease-in-out infinite;
+}
+
+@keyframes star-twinkle {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+
+/* Subtle route-enter transition (transform-free so fixed UI stays put). */
+@keyframes page-enter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.page-enter {
+  animation: page-enter 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* ------------------------------------------------------------------ */
 /* Motion (CSS only, disabled when the user prefers reduced motion)    */
 /* ------------------------------------------------------------------ */
 
@@ -204,6 +327,20 @@
   animation: scan-grid 5s cubic-bezier(0.45, 0, 0.55, 1) infinite;
 }
 
+@keyframes scroll-dot {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(12px);
+  }
+}
+
+.anim-scroll-dot {
+  animation: scroll-dot 1.9s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto !important;
@@ -216,8 +353,19 @@
   .anim-pulse-soft,
   .anim-scan,
   .anim-float,
-  .anim-scan-grid {
+  .anim-scan-grid,
+  .anim-scroll-dot,
+  .page-enter,
+  .cosmic-field::after {
     animation: none !important;
+  }
+
+  .page-enter {
+    opacity: 1 !important;
+  }
+
+  .cosmic-field::after {
+    opacity: 0.55;
   }
 }
 

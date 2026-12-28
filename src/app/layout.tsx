@@ -24,28 +24,29 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
-const siteTitle = "Faraz Khokhar — AI Engineer | Agentic AI & Computer Vision";
+const siteTitle =
+  "Muhammad Faraz | AI Engineer — Agentic AI, Machine Learning & Computer Vision";
 const siteDescription =
-  "AI Engineer specializing in agentic AI systems, LLM applications, machine learning, computer vision and intelligent software engineering.";
+  "Muhammad Faraz is an AI Engineer specializing in agentic AI systems, LLM applications, machine learning, computer vision and intelligent software engineering.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
     default: siteTitle,
-    template: "%s | Faraz Khokhar",
+    template: "%s | Muhammad Faraz",
   },
   description: siteDescription,
-  applicationName: "Faraz Khokhar — Portfolio",
-  authors: [{ name: developerProfile.shortName, url: siteConfig.url }],
-  creator: developerProfile.shortName,
-  publisher: developerProfile.shortName,
+  applicationName: "Muhammad Faraz — AI Engineer",
+  authors: [{ name: developerProfile.displayName, url: siteConfig.url }],
+  creator: developerProfile.displayName,
+  publisher: developerProfile.displayName,
   category: "technology",
   alternates: {
     canonical: "/",
   },
   keywords: [
-    "Faraz Khokhar",
     "Muhammad Faraz",
+    "Faraz Khokhar",
     "Muhammad Faraz Liaqat Ali",
     "AI Engineer",
     "Agentic AI",
@@ -67,7 +68,7 @@ export const metadata: Metadata = {
     title: siteTitle,
     description: siteDescription,
     url: siteConfig.url,
-    siteName: "Faraz Khokhar — AI Engineer",
+    siteName: "Muhammad Faraz — AI Engineer",
     type: "website",
     locale: "en_US",
   },
@@ -122,8 +123,11 @@ export default function RootLayout({
       {
         "@type": "Person",
         "@id": personId,
-        name: developerProfile.shortName,
-        alternateName: [developerProfile.displayName, developerProfile.fullName],
+        name: developerProfile.displayName,
+        alternateName: [
+          developerProfile.formerDisplayName,
+          developerProfile.fullName,
+        ],
         jobTitle: "AI Engineer",
         description: siteDescription,
         url: siteConfig.url,
@@ -161,7 +165,7 @@ export default function RootLayout({
         "@type": "WebSite",
         "@id": websiteId,
         url: siteConfig.url,
-        name: "Faraz Khokhar — AI Engineer",
+        name: "Muhammad Faraz — AI Engineer",
         description: siteDescription,
         inLanguage: "en",
         publisher: { "@id": personId },
@@ -174,7 +178,7 @@ export default function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable} scroll-smooth antialiased`}
     >
-      <body className="min-h-screen bg-ink font-sans text-paper selection:bg-accent/30 selection:text-white">
+      <body className="cosmic-field min-h-screen font-sans text-paper selection:bg-accent/30 selection:text-white">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}

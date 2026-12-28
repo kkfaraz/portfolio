@@ -96,7 +96,7 @@ export function ContactFooter() {
     <footer
       id="contact"
       aria-labelledby="contact-heading"
-      className="relative scroll-mt-20 overflow-hidden border-t border-line bg-ink"
+      className="relative scroll-mt-20 overflow-hidden border-t border-line"
     >
       {/* Backdrop */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">

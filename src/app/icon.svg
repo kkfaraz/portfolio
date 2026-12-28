@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="16" fill="#07070a"/>
+  <rect x="1.5" y="1.5" width="61" height="61" rx="14.5" fill="none" stroke="#35353f" stroke-width="1.5"/>
+  <text x="31" y="41" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="29" fill="#f4f3ef">MF</text>
+  <circle cx="51" cy="15" r="3" fill="#6d8bff"/>
+</svg>
